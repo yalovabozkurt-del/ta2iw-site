@@ -1,0 +1,2969 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TA2IW — Amatör Telsizcilik Rehberi</title>
+<meta name="description" content="TA2IW — Amatör telsizcilik rehberi: röleler, DMR talkgroup'ları, Marine ve PMR frekansları, anten şemaları, telsiz markaları ve yazılımları.">
+<meta name="theme-color" content="#0a1420">
+<style>
+  :root{
+    --ink:#e8eef6;
+    --muted:#a9bccf;
+    --line:#22354a;
+    --bg:#0a1420;
+    --soft:#101f2e;
+    --brand:#2f8ff0;
+    --brand-dark:#1c6fc4;
+    --brand-soft:#132c45;
+    --accent:#22d3a0;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 34px rgba(0,0,0,.35);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.18s;white-space:nowrap}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:#35506b;background:var(--soft)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:rgba(10,20,32,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:17.5px}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#22d3a0);color:#fff;display:grid;place-items:center;font-size:16px}
+  .nav-links{display:flex;gap:24px;font-size:14.5px;color:var(--muted);font-weight:550}
+  .nav-links a:hover{color:var(--brand)}
+  @media(max-width:900px){.nav-links{display:none}}
+
+  /* Hero */
+  .hero{padding:72px 0 60px;background:radial-gradient(900px 430px at 78% -12%,#14293d,transparent 70%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);color:#7fbcf5;font-size:13px;font-weight:650;padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(31px,4.3vw,50px);line-height:1.13;letter-spacing:-.03em;margin:18px 0 16px}
+  .lead{font-size:18px;color:#c6d6e6;margin:0 0 28px;max-width:52ch}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Sinyal kartı */
+  .signal-card{background:#0c1927;border:1px solid #22354a;border-radius:18px;padding:26px;color:#dbe6f0;box-shadow:var(--shadow)}
+  .signal-card h3{margin:0 0 4px;color:#fff;font-size:16px;letter-spacing:-.01em}
+  .signal-card .sub{margin:0 0 20px;font-size:13.5px;color:#9db1c6}
+  .call{font-family:var(--mono);font-size:26px;letter-spacing:.09em;color:var(--accent);font-weight:700;margin-bottom:6px}
+  .call-label{font-size:12.5px;color:#9db1c6;margin-bottom:20px}
+  .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mini-stat{background:#152a3e;border-radius:11px;padding:13px 14px}
+  .mini-stat b{display:block;font-family:var(--mono);font-size:16px;color:#fff}
+  .mini-stat span{font-size:12px;color:#9db1c6}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* Sections */
+  section{padding:72px 0}
+  .section-head{max-width:660px;margin-bottom:40px}
+  h2{font-size:clamp(24px,3vw,33px);letter-spacing:-.02em;margin:0 0 12px;line-height:1.22}
+  .section-head p{color:var(--muted);margin:0;font-size:16.5px}
+  .soft{background:var(--soft)}
+
+  /* Nedir - 3 kart */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.2s}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#2d4560}
+  .card .ico{width:44px;height:44px;border-radius:11px;background:var(--brand-soft);color:#7fbcf5;display:grid;place-items:center;font-size:20px;margin-bottom:15px}
+  .card h3{margin:0 0 8px;font-size:17.5px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.cards{grid-template-columns:1fr}}
+
+  /* Adımlar */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;position:relative}
+  .step::before{
+    counter-increment:s;content:counter(s);
+    display:grid;place-items:center;width:30px;height:30px;border-radius:9px;
+    background:var(--brand);color:#fff;font-weight:800;font-size:14px;margin-bottom:14px;
+  }
+  .step h3{margin:0 0 7px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+  /* Bant tablosu */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#101f2e}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#9fb4cb}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#152a3e}
+  td.band{font-family:var(--mono);font-weight:600;color:#7fbcf5;white-space:nowrap}
+  .badge{display:inline-block;font-size:12px;font-weight:650;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:#7fbcf5}
+  .badge.warn{background:#2a2113;color:#ffcf8b}
+
+  /* Q kodları */
+  .q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .q-item{background:#101f2e;border:1px solid var(--line);border-radius:11px;padding:15px 16px;display:flex;gap:13px;align-items:flex-start}
+  .q-code{font-family:var(--mono);font-weight:800;color:var(--brand);font-size:15px;min-width:44px}
+  .q-item span{font-size:14.5px;color:var(--muted)}
+  @media(max-width:900px){.q-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.q-grid{grid-template-columns:1fr}}
+
+  /* SSS */
+  .faq{max-width:820px}
+  details{background:#101f2e;border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:11px;overflow:hidden}
+  details summary{cursor:pointer;padding:17px 20px;font-weight:650;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:#6fb4ff;font-size:20px;font-weight:700;line-height:1}
+  details[open] summary::after{content:"–"}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details p{margin:0;padding:16px 20px 19px;color:var(--muted);font-size:15px}
+
+  /* Kayıt ol */
+  .req{color:#ff8a8a;font-weight:800}
+  .reg-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+  .reg-side{display:grid;gap:14px}
+  .reg-card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .reg-card h3{margin:0 0 12px;font-size:15.5px;letter-spacing:-.01em}
+  .reg-card p{margin:0;font-size:14.5px;color:var(--muted)}
+  .reg-card .ticks{margin:0}
+  .reg-card .ticks li{font-size:14px;color:var(--muted)}
+  .reg-note{border-style:dashed;border-color:#3b5673}
+  .reg-note p{font-size:13.5px;color:#a9bccf}
+  @media(max-width:900px){.reg-grid{grid-template-columns:1fr}}
+
+  /* İletişim */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+  .form-card{background:#101f2e;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13.5px;font-weight:650;margin-bottom:6px;color:#b9cade}
+  .hint{font-weight:400;color:var(--muted)}
+  input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#0c1927;transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,107,203,.14)}
+  textarea{resize:vertical;min-height:120px}
+  .err{color:#f87171;font-size:13px;margin-top:5px;display:none}
+  .field.invalid input,.field.invalid textarea{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.1)}
+  .field.invalid .err{display:block}
+  .field.consent-err .err{display:none}
+  .field.consent-err.show .err{display:block}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin:4px 0 16px}
+  .consent input{width:auto;margin-top:3px}
+  .form-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;font-size:14.5px;background:#0f2f28;color:#5ee9bd;border:1px solid #1c5c4b}
+  .form-msg.show{display:block}
+  .info-list{display:grid;gap:16px}
+  .info-item{display:flex;gap:13px}
+  .info-item .ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:#14273a;border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
+  .info-item b{display:block;font-size:14.5px}
+  .info-item span{font-size:14.5px;color:var(--muted)}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:32px}}
+
+  /* Footer */
+  footer{background:#060f18;color:#93a8bc;padding:50px 0 26px;font-size:14.5px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:38px;margin-bottom:32px}
+  footer .logo{color:#fff}
+  footer h4{color:#fff;font-size:13px;margin:0 0 13px;text-transform:uppercase;letter-spacing:.05em}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+  footer a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid #1d3145;padding-top:19px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#7f95ab}
+  .legal{background:#0d1c2b;border:1px solid #1d3145;border-radius:12px;padding:16px 18px;font-size:13px;color:#9db1c6;margin-bottom:26px}
+  @media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+  /* Ek bölümler */
+  .mono{font-family:var(--mono);font-size:.94em;background:#16283b;color:#c9dcf0;padding:1px 5px;border-radius:5px}
+  .sub-title{font-size:18px;letter-spacing:-.01em;margin:0 0 14px}
+  .note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+  .callout{background:var(--brand-soft);border:1px solid #23486d;border-radius:12px;padding:16px 18px;font-size:14.5px;color:#c3dbf3;margin-top:26px}
+  .callout b{color:#9fd0ff}
+
+  .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .role-card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:24px;border-top:4px solid var(--brand)}
+  .role-card.digital{border-top-color:var(--accent)}
+  .role-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+  .role-head h3{margin:0;font-size:17.5px;letter-spacing:-.01em}
+  .role-tag{font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:#7fbcf5}
+  .role-card.digital .role-tag{background:#0f2f28;color:#5ee9bd}
+  .role-desc{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+  .kv{list-style:none;padding:0;margin:0;display:grid;gap:0}
+  .kv li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .kv li:last-child{border-bottom:none}
+  .kv li b{color:#c3d3e4;font-weight:650;flex:0 0 auto}
+  .kv li span{color:var(--muted);text-align:right}
+  @media(max-width:820px){.role-grid{grid-template-columns:1fr}}
+
+  .freq-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:900px){.freq-cols{grid-template-columns:1fr}}
+
+  .ant-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ant-card{margin:0;background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}
+  .ant-card:hover{box-shadow:var(--shadow);border-color:#2d4560}
+  .ant-card svg{display:block;width:100%;height:auto;background:var(--soft);border-bottom:1px solid var(--line)}
+  .ant-card figcaption{padding:18px 20px 20px}
+  .ant-card h3{margin:0 0 7px;font-size:16.5px}
+  .ant-card p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .mini-spec{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:7px}
+  .mini-spec li{font-size:12.5px;font-weight:600;background:var(--soft);border:1px solid var(--line);color:#a8bdd3;padding:3px 9px;border-radius:999px}
+  @media(max-width:760px){.ant-grid{grid-template-columns:1fr}}
+
+  .tip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+  .tip{background:#101f2e;border:1px solid var(--line);border-radius:11px;padding:15px 16px}
+  .tip b{font-size:14px}
+  .tip p{margin:5px 0 0;font-size:13.5px;color:var(--muted)}
+  @media(max-width:900px){.tip-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.tip-grid{grid-template-columns:1fr}}
+
+  .tg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tg-card{display:flex;gap:14px;align-items:center;background:#101f2e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:.18s}
+  .tg-card:hover{border-color:#2f6fa8;transform:translateY(-2px);box-shadow:var(--shadow)}
+  .tg-ico{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#132c45;display:grid;place-items:center;font-size:17px}
+  .tg-card b{display:block;font-size:15px}
+  .tg-card span{font-size:13.5px;color:var(--muted)}
+  @media(max-width:760px){.tg-grid{grid-template-columns:1fr}}
+
+  /* Markalar */
+  .brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .brand-card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.2s}
+  .brand-card:hover{box-shadow:var(--shadow);border-color:#2d4560;transform:translateY(-2px)}
+  .brand-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .brand-badge{font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .brand-flag{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:#7fbcf5}
+  .brand-desc{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+  .model-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+  .model-list li{display:grid;gap:1px;padding-left:12px;border-left:2px solid var(--brand-soft)}
+  .model-list b{font-size:14.5px;font-family:var(--mono);letter-spacing:-.01em}
+  .model-list span{font-size:13.5px;color:var(--muted)}
+  .brand-note{margin:13px 0 0;font-size:12.5px;color:#ffcf8b;background:#2a2113;padding:8px 10px;border-radius:8px}
+  @media(max-width:980px){.brand-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.brand-grid{grid-template-columns:1fr}}
+
+  /* Videolar */
+  .video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .video-card{background:#101f2e;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.18s}
+  .video-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#2f6fa8}
+  .thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0d1f33,#1a4a75);display:grid;place-items:center}
+  .play{width:44px;height:44px;border-radius:50%;background:rgba(232,238,246,.92);color:#0a1420;display:grid;place-items:center;font-size:15px;padding-left:3px}
+  .dur{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);padding:2px 7px;border-radius:5px}
+  .video-body{padding:13px 14px 15px}
+  .video-body b{display:block;font-size:14.5px;margin-bottom:3px}
+  .video-body span{font-size:13px;color:var(--muted)}
+  .embed-tool{display:flex;gap:10px;max-width:560px;flex-wrap:wrap}
+  .embed-tool input{flex:1}
+  .yt-embed{grid-column:span 1}
+  .yt-embed iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+  @media(max-width:900px){.video-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.video-grid{grid-template-columns:1fr}.embed-tool{flex-direction:column}}
+
+  /* Reflektörler */
+  .xlx-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+  .xlx-card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:22px;border-left:4px solid var(--accent)}
+  .xlx-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+  .xlx-head h3{margin:0;font-size:18px;font-family:var(--mono);letter-spacing:-.01em;color:#7fbcf5}
+  .xlx-loc{font-size:12.5px;color:var(--muted);font-weight:600}
+  .xlx-desc{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+  .link{color:#6fb4ff;font-weight:600;word-break:break-all}
+  .link:hover{text-decoration:underline}
+  @media(max-width:860px){.xlx-grid{grid-template-columns:1fr}}
+
+  /* Yazılımlar */
+  .soft-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+  .soft-item{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:15px 16px}
+  .soft-item b{display:block;font-size:14px;margin-bottom:4px}
+  .soft-item span{font-size:13.5px;color:var(--muted)}
+  @media(max-width:980px){.soft-tools{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.soft-tools{grid-template-columns:1fr}}
+
+  /* Firmware adımları */
+  .fw-steps{display:grid;gap:10px;margin-top:20px}
+  .fw-step{display:flex;gap:14px;align-items:flex-start;background:#101f2e;border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+  .fw-num{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .fw-step b{display:block;font-size:14.5px;margin-bottom:2px}
+  .fw-step span:not(.fw-num){font-size:13.5px;color:var(--muted)}
+
+  /* Üst bar: arama, tema, mobil menü */
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:.16s}
+  .icon-btn:hover{background:var(--soft);border-color:#35506b}
+  .burger{display:none}
+  @media(max-width:1080px){
+    .nav-links{display:none}
+    .burger{display:grid}
+    .nav-cta-btn{display:none}
+  }
+  .search-bar{display:none;border-bottom:1px solid var(--line);background:rgba(10,20,32,.97)}
+  .search-bar.open{display:block}
+  .search-inner{padding:12px 22px;position:relative}
+  .search-inner input{max-width:620px}
+  .search-results{margin-top:10px;display:grid;gap:6px;max-height:52vh;overflow:auto}
+  .sr-item{display:block;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:#101f2e;font-size:14px}
+  .sr-item:hover{border-color:#2f6fa8;background:#152a3e}
+  .sr-item b{display:block;font-size:14px}
+  .sr-item span{font-size:12.5px;color:var(--muted)}
+  .sr-empty{font-size:13.5px;color:var(--muted);padding:6px 2px}
+  .mobile-menu{display:none;flex-direction:column;border-bottom:1px solid var(--line);background:#0c1927;padding:8px 22px 14px;max-height:70vh;overflow:auto}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:11px 4px;border-bottom:1px solid #17293b;font-size:15px;color:#c6d6e6}
+  .mobile-menu a:last-child{border-bottom:none}
+  .mobile-menu a:hover{color:#7fbcf5}
+
+  /* Açık tema */
+  body.light{
+    --ink:#0d1b2a;--muted:#54677b;--line:#dbe3ec;--bg:#ffffff;--soft:#f2f6fa;--brand:#0b6bcb;--brand-dark:#084f99;--brand-soft:#e8f1fc;
+    --shadow:0 1px 2px rgba(13,27,42,.06), 0 14px 34px rgba(13,27,42,.08);
+    background:#ffffff !important;color:#0d1b2a !important;
+  }
+  body.light h1,body.light h2,body.light h3,body.light h4,body.light p,body.light li,
+  body.light td,body.light th,body.light span,body.light label,body.light b,body.light strong,
+  body.light a.logo,body.light .nav-links a{color:#0d1b2a}
+  body.light .lead,body.light .section-head p,body.light .note,body.light .tool-sub,
+  body.light .topic span,body.light .gl-item span,body.light .app-head p,body.light .cal-item span:last-child,
+  body.light .blog-card p,body.light .buy-card .ticks li,body.light .em-card .ticks li,
+  body.light .prog-card .ticks li,body.light .dmr-card .ticks li,body.light .app-card .ticks li{color:#54677b}
+  body.light .mono,body.light td.band,body.light .link,body.light .gl-item b,
+  body.light .tool-out b,body.light .cal-day,body.light .brand-site,body.light .quiz-score,
+  body.light .morse-table .m,body.light .morse-preview{color:#0b6bcb !important}
+  body.light header{background:rgba(255,255,255,.92)}
+  body.light .search-bar{background:rgba(255,255,255,.97)}
+  body.light .mobile-menu{background:#fff}
+  body.light .mobile-menu a{color:#33475b;border-bottom-color:#eef2f7}
+  body.light .card,body.light .step,body.light .table-wrap,body.light .q-item,body.light details,
+  body.light .form-card,body.light .role-card,body.light .ant-card,body.light .tip,body.light .tg-card,
+  body.light .brand-card,body.light .video-card,body.light .xlx-card,body.light .soft-item,
+  body.light .fw-step,body.light .reg-card,body.light .sr-item,body.light .tool-card,body.light .app-card,
+  body.light .cp-form,body.light .qsl-form,body.light .em-card,body.light .cal-item,
+  body.light .blog-card,body.light .gl-item,body.light .topic,body.light .quiz-card,
+  body.light .morse-player,body.light .buy-card,body.light .dmr-card,
+  body.light .dmr-steps .fw-step,body.light .prog-card,
+  body.light .prog-main .fw-step{background:#fff}
+  body.light .info-item .ico,body.light .tg-ico{background:#f2f6fa}
+  body.light input,body.light select,body.light textarea{background:#fff}
+  body.light tbody tr:hover{background:#f7fafd}
+  body.light .mono{background:#eef3f8;color:#33475b}
+  body.light .eyebrow,body.light .role-tag,body.light .brand-flag,body.light .badge{color:#0b5c99}
+  body.light td.band,body.light .link,body.light .xlx-head h3{color:#0b6bcb}
+  body.light .card .ico{color:#0b6bcb}
+  body.light .callout{color:#1c3c5c;border-color:#c8ddf5}
+  body.light .callout b{color:#084f99}
+  body.light .brand-note,body.light .badge.warn{background:#fff4e6;color:#8a4d00}
+  body.light .form-msg{background:#e7f8f1;color:#0a7a5a;border-color:#bfe8d9}
+  body.light .reg-note{border-color:#c9d6e3}
+  body.light .reg-note p{color:#54677b}
+  body.light .signal-card{background:#0c1927}
+  body.light .ant-card svg{background:#f2f6fa}
+  body.light .kv li b{color:#33475b}
+  body.light .field label{color:#33475b}
+  body.light .req{color:#c1121f}
+  body.light .err{color:#c1121f}
+
+  /* Araçlar */
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tool-card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .tool-card h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+  .tool-card .tool-sub{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+  .tool-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tool-out{margin-top:16px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:14px 16px;display:grid;gap:8px}
+  .tool-out div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:7px}
+  .tool-out div:last-child{border-bottom:none;padding-bottom:0}
+  .tool-out b{font-family:var(--mono);color:#7fbcf5;font-weight:700}
+  .tool-note{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+  @media(max-width:860px){.tool-grid{grid-template-columns:1fr}.tool-row{grid-template-columns:1fr}}
+  /* Sınav / quiz */
+  .exam-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start}
+  .topic-list{display:grid;gap:10px}
+  .topic{background:#101f2e;border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+  .topic b{display:block;font-size:14.5px;margin-bottom:2px}
+  .topic span{font-size:13.5px;color:var(--muted)}
+  .quiz-card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .quiz-q{padding:12px 0;border-bottom:1px dashed var(--line)}
+  .quiz-q:last-of-type{border-bottom:none}
+  .quiz-q p{margin:0 0 8px;font-size:14.5px;font-weight:600}
+  .quiz-opts{display:grid;gap:6px}
+  .quiz-opt{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--muted);cursor:pointer}
+  .quiz-opt input{width:auto;margin-top:3px}
+  .quiz-q.correct p{color:#5ee9bd}
+  .quiz-q.wrong p{color:#ff8a8a}
+  .quiz-footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .quiz-score{font-size:14px;font-weight:700;color:#7fbcf5}
+  @media(max-width:900px){.exam-grid{grid-template-columns:1fr}}
+
+  /* Mors */
+  .morse-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+  .morse-table{min-width:520px;font-size:13.5px}
+  .morse-table td{padding:8px 12px}
+  .morse-table .m{font-family:var(--mono);letter-spacing:.16em;color:#7fbcf5}
+  .morse-player{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .morse-buttons{display:flex;gap:10px;margin-top:6px}
+  .morse-preview{margin-top:14px;font-family:var(--mono);font-size:15px;letter-spacing:.18em;color:#7fbcf5;min-height:24px;word-break:break-word}
+  @media(max-width:900px){.morse-layout{grid-template-columns:1fr}}
+
+  /* QSL */
+  .qsl-builder{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:30px;align-items:start}
+  .qsl-card{background:linear-gradient(135deg,#0d2a44,#123a5c);border:1px solid #2a5b85;border-radius:14px;padding:22px;color:#e8f2fb}
+  .qsl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #2a5b85;padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
+  .qsl-call{font-family:var(--mono);font-size:24px;font-weight:800;letter-spacing:.04em;color:#7fe3c4}
+  .qsl-to{font-size:13px;color:#a8c4dc}
+  .qsl-body{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  .qsl-body div{display:flex;flex-direction:column}
+  .qsl-body span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8fb0cc}
+  .qsl-body b{font-family:var(--mono);font-size:15px;color:#fff}
+  .qsl-foot{margin-top:16px;text-align:right;font-family:var(--mono);font-size:14px;color:#7fe3c4}
+  .qsl-form{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  @media(max-width:860px){.qsl-builder{grid-template-columns:1fr}}
+
+  /* Acil durum */
+  .emergency-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .em-card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:22px;border-top:3px solid #ff8a8a}
+  .em-card h3{margin:0 0 12px;font-size:16px}
+  .em-card .ticks{margin:0}
+  .em-card .ticks li{font-size:14px;color:var(--muted)}
+  @media(max-width:900px){.emergency-grid{grid-template-columns:1fr}}
+
+  /* Takvim */
+  .cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cal-item{background:#101f2e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:3px}
+  .cal-day{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#7fbcf5}
+  .cal-item b{font-size:14.5px}
+  .cal-item span:last-child{font-size:13px;color:var(--muted)}
+  @media(max-width:900px){.cal-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.cal-grid{grid-template-columns:1fr}}
+
+  /* Blog */
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .blog-card{background:#101f2e;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .blog-tag{display:inline-block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#7fbcf5;background:var(--brand-soft);padding:3px 9px;border-radius:999px;margin-bottom:10px}
+  .blog-card h3{margin:0 0 7px;font-size:16px}
+  .blog-card p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .blog-date{font-size:12.5px;color:var(--muted)}
+  @media(max-width:900px){.blog-grid{grid-template-columns:1fr}}
+
+  /* Sözlük */
+  .glossary-search{max-width:420px;margin-bottom:18px}
+  .glossary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gl-item{background:#101f2e;border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .gl-item b{display:block;font-size:14.5px;margin-bottom:2px;color:#7fbcf5;font-family:var(--mono)}
+  .gl-item span{font-size:13.5px;color:var(--muted)}
+  .gl-empty{font-size:14px;color:var(--muted)}
+  @media(max-width:760px){.glossary{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+  <!-- Wix / barındırıcı bilgi bandı (kaldırmak için bu bloğu sil) -->
+  <div id="host-band" style="background:#0d2a44;border-bottom:1px solid #23486a;color:#a8c4dc;font-size:12.5px;padding:7px 22px;text-align:center">
+    Bu site <b style="color:#7fe3c4">TA2IW</b> tarafından hazırlandı · amatör telsiz bilgi sitesi
+  </div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">📻</span> TA2IW</a>
+    <nav class="nav-links">
+      <a href="#baslangic">Başlangıç</a>
+      <a href="#roleler">Röleler &amp; DMR</a>
+      <a href="#araclar">Araçlar</a>
+      <a href="#sinav">Sınav</a>
+      <a href="#mors">Mors</a>
+      <a href="#dijital">Dijital</a>
+      <a href="#markalar">Markalar</a>
+      <a href="#sozluk">Sözlük</a>
+      <a href="#sss">S.S.S.</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="search-toggle" type="button" aria-label="Ara" title="Sitede ara">🔍</button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Tema değiştir" title="Açık / koyu tema">☀</button>
+      <a class="btn btn-primary nav-cta-btn" href="#kayit">Kayıt Ol</a>
+      <button class="icon-btn burger" id="menu-toggle" type="button" aria-label="Menü" title="Menü">☰</button>
+    </div>
+  </div>
+  <div class="search-bar" id="search-bar">
+    <div class="wrap search-inner">
+      <input id="site-search" type="search" placeholder="Sitede ara: röle, DMR, anten, çağrı işareti…" aria-label="Sitede ara">
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#baslangic">Başlangıç</a>
+    <a href="#bantlar">Bantlar</a>
+    <a href="#roleler">Röleler &amp; DMR</a>
+    <a href="#marin">Marine &amp; PMR</a>
+    <a href="#anten">Anten</a>
+    <a href="#araclar">Araçlar</a>
+    <a href="#sinav">Ehliyet &amp; Sınav</a>
+    <a href="#mors">Mors</a>
+    <a href="#dijital">APRS &amp; Dijital</a>
+    <a href="#dmrid">DMR ID Alma</a>
+    <a href="#programlama">Programlama</a>
+    <a href="#uygulamalar">QSO One &amp; DroidStar</a>
+    <a href="#satin-alma">Satın Alma</a>
+    <a href="#qsl">QSL Kartı</a>
+    <a href="#acil">Acil Durum</a>
+    <a href="#markalar">Markalar</a>
+    <a href="#videolar">Videolar</a>
+    <a href="#telegram">Telegram</a>
+    <a href="#takvim">Etkinlikler</a>
+    <a href="#blog">Duyurular</a>
+    <a href="#sozluk">Sözlük</a>
+    <a href="#sss">S.S.S.</a>
+    <a href="#kayit">Kayıt Ol</a>
+    <a href="#iletisim">İletişim</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">● TA2IW · Ücretsiz rehber · Yeni başlayanlar için</span>
+        <h1>Amatör telsizciliğe ilk adım burada atılır</h1>
+        <p class="lead">
+          Ehliyetten çağrı işaretine, bant planından anten kurulumuna kadar amatör telsizciliğin
+          temellerini sade bir dille anlatıyoruz. Ücretsiz, kayıt yok, reklam yok.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#baslangic">Nasıl Başlanır?</a>
+          <a class="btn btn-ghost" href="#bantlar">Bant Tablosu</a>
+        </div>
+      </div>
+
+      <div class="signal-card">
+        <h3>Günün çağrı örneği</h3>
+        <p class="sub">Telsizde ilk temas nasıl yapılır?</p>
+        <div class="call">CQ CQ CQ</div>
+        <div class="call-label">"Herkesi çağırıyorum" — dinlemeye hazır birini arıyorsunuz.</div>
+        <div class="mini-stats">
+          <div class="mini-stat"><b>145.500</b><span>MHz · 2m FM çağrı</span></div>
+          <div class="mini-stat"><b>433.500</b><span>MHz · 70cm FM çağrı</span></div>
+          <div class="mini-stat"><b>RST 59</b><span>Raporlama kodu</span></div>
+          <div class="mini-stat"><b>73</b><span>Saygılar / en iyi dilekler</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEDİR -->
+  <section id="nedir">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Amatör telsizcilik nedir?</h2>
+        <p>Ticari olmayan, kâr amacı gütmeyen, tamamen merak ve öğrenme üzerine kurulu bir iletişim hobisi.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico">📡</div>
+          <h3>Radyo ile haberleşme</h3>
+          <p>Amatör telsizciler, devlet tarafından kendilerine ayrılan frekans bantlarında kendi kurdukları istasyonlarla dünyanın her yerindeki diğer amatörlerle görüşebilir.</p>
+        </article>
+        <article class="card">
+          <div class="ico">🛠️</div>
+          <h3>Teknik öğrenme</h3>
+          <p>Anten tasarımı, elektronik, propagasyon, dijital modlar… Telsizcilik, elektrik ve radyo tekniğini uygulamalı olarak öğrenmenin en keyifli yollarından biri.</p>
+        </article>
+        <article class="card">
+          <div class="ico">🤝</div>
+          <h3>Topluluk ve kamu hizmeti</h3>
+          <p>Afet ve acil durumlarda haberleşme desteği, yarışmalar, saha günleri ve yerel kulüpler — hobi aynı zamanda bir dayanışma ağıdır.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NASIL BAŞLANIR -->
+  <section id="baslangic" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Nasıl başlanır? 4 adım</h2>
+        <p>Sıfırdan ilk görüşmeye kadar izlenecek yol. Adımlar ülkeden ülkeye değişen mevzuata göre uyarlanmalıdır.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Öğren ve sınava hazırlan</h3>
+          <p>Temel elektrik, frekans, anten ve işletme kuralları. Soru bankaları ve ücretsiz çevrimiçi kaynaklar bu iş için yeterli.</p>
+        </div>
+        <div class="step">
+          <h3>Ehliyet (lisans) al</h3>
+          <p>Yetkili kurumun düzenlediği amatör telsizcilik sınavına gir. Sınavı geçtiğinde belge ve çağrı işareti hakkı kazanılır.</p>
+        </div>
+        <div class="step">
+          <h3>Çağrı işaretini al</h3>
+          <p>Sana tahsis edilen çağrı işareti (ör. TA1ABC) resmî kimliğindir; her görüşmede onu kullanırsın.</p>
+        </div>
+        <div class="step">
+          <h3>İlk cihazını seç</h3>
+          <p>Başlangıç için VHF/UHF el telsizi en pratik seçenektir. Ardından anten, güç kaynağı ve kulüp üyeliği gelir.</p>
+        </div>
+      </div>
+      <p style="margin:24px 0 0;font-size:14px;color:var(--muted)">
+        ⚠️ Sınav, belge ve frekans kullanım kuralları ülkeye göre değişir; bağlayıcı bilgi için kendi ülkenin yetkili haberleşme kurumuna başvur.
+      </p>
+    </div>
+  </section>
+
+  <!-- BANTLAR -->
+  <section id="bantlar">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Sık kullanılan amatör bantlar</h2>
+        <p>Yeni başlayanların en çok karşılaştığı bantlar ve tipik kullanım alanları.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bant</th>
+              <th>Frekans aralığı</th>
+              <th>Dalga boyu</th>
+              <th>Tipik kullanım</th>
+              <th>Not</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="band">160 m</td>
+              <td>1.8 – 2.0 MHz</td>
+              <td>HF</td>
+              <td>Gece, uzun mesafe</td>
+              <td><span class="badge warn">Büyük anten gerekir</span></td>
+            </tr>
+            <tr>
+              <td class="band">40 m</td>
+              <td>7.0 – 7.2 MHz</td>
+              <td>HF</td>
+              <td>Gece/gündüz bölgesel ve kıtalararası</td>
+              <td><span class="badge">Yeni başlayanlar için popüler</span></td>
+            </tr>
+            <tr>
+              <td class="band">20 m</td>
+              <td>14.0 – 14.35 MHz</td>
+              <td>HF</td>
+              <td>Gündüz uzun mesafe (DX)</td>
+              <td><span class="badge">DX favorisi</span></td>
+            </tr>
+            <tr>
+              <td class="band">2 m</td>
+              <td>144 – 146 MHz</td>
+              <td>VHF</td>
+              <td>Yerel görüşme, röle (repeater), el telsizi</td>
+              <td><span class="badge">İlk cihaz için ideal</span></td>
+            </tr>
+            <tr>
+              <td class="band">70 cm</td>
+              <td>430 – 440 MHz</td>
+              <td>UHF</td>
+              <td>Yerel görüşme, röle, dijital modlar</td>
+              <td><span class="badge">Şehir içinde verimli</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:16px 0 0;font-size:14px;color:var(--muted)">
+        Frekans sınırları ve hangi bantta hangi modun serbest olduğu ülkeye göre değişir — kendi ülkenin bant planını kontrol et.
+      </p>
+    </div>
+  </section>
+
+  <!-- Q KODLARI -->
+  <section id="qkod" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Q kodları ve kısaltmalar</h2>
+        <p>Telsizde en sık duyacağın kısa kodlar. Uluslararası olarak ortak anlam taşırlar.</p>
+      </div>
+      <div class="q-grid">
+        <div class="q-item"><span class="q-code">QTH</span><span>Konum / nerede olduğun</span></div>
+        <div class="q-item"><span class="q-code">QRZ</span><span>Beni kim çağırdı?</span></div>
+        <div class="q-item"><span class="q-code">QSY</span><span>Frekans değiştir</span></div>
+        <div class="q-item"><span class="q-code">QSL</span><span>Alındı / onaylıyorum</span></div>
+        <div class="q-item"><span class="q-code">QRM</span><span>İnsan kaynaklı parazit</span></div>
+        <div class="q-item"><span class="q-code">QRN</span><span>Atmosferik parazit</span></div>
+        <div class="q-item"><span class="q-code">QRP</span><span>Düşük güçle çalışma</span></div>
+        <div class="q-item"><span class="q-code">QRT</span><span>Yayını kesiyorum</span></div>
+        <div class="q-item"><span class="q-code">73</span><span>Saygılar / en iyi dilekler</span></div>
+        <div class="q-item"><span class="q-code">88</span><span>Sevgi ve öpücükler</span></div>
+        <div class="q-item"><span class="q-code">CQ</span><span>Genel çağrı — herkesi arıyorum</span></div>
+        <div class="q-item"><span class="q-code">OM</span><span>Erkek amatör (kısa hitap)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section id="sss">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Sık sorulan sorular</h2>
+        <p>Yeni başlayanların en çok sorduğu birkaç şey.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Ehliyet olmadan dinleyebilir miyim?</summary>
+          <p>Birçok ülkede amatör bantları dinlemek serbesttir, ancak yayın yapmak (gönderme) lisans gerektirir. Dinleme serbestliğinin sınırları da ülkeye göre değişebildiği için yerel mevzuata bakmak gerekir.</p>
+        </details>
+        <details>
+          <summary>Başlangıç için hangi cihaz uygun?</summary>
+          <p>VHF/UHF bandını destekleyen bir el telsizi (handheld) en ekonomik ve pratik başlangıçtır. Yerel röleler üzerinden çevrendeki amatörlerle kolayca görüşebilirsin.</p>
+        </details>
+        <details>
+          <summary>Pahalı bir hobi mi?</summary>
+          <p>Hayır. Basit bir el telsiziyle başlanabilir; ilerledikçe anten, sabit istasyon ve HF cihazları eklenir. Maliyet tamamen senin seçimine bağlıdır.</p>
+        </details>
+        <details>
+          <summary>Anten için izin gerekir mi?</summary>
+          <p>Bina çatısına anten kurmak, bina yönetimi ve yerel yönetmeliklere tabi olabilir. Küçük antenler genellikle sorunsuzdur; büyük kuleler için izin gerekebilir.</p>
+        </details>
+        <details>
+          <summary>Çağrı işaretim ne olacak?</summary>
+          <p>Lisans aldıktan sonra yetkili kurum sana ülke ön ekiyle başlayan benzersiz bir çağrı işareti tahsis eder. Bu işaret telsizdeki resmî kimliğindir ve başkasına devredilemez.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÖLELER -->
+  <section id="roleler">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Röleler: analog ve dijital</h2>
+        <p>Röle (repeater), bir bölgede kapsama alanını genişletmek için gelen sinyali farklı bir frekansta yeniden yayınlayan istasyondur. Dikey anten çatıya, röle dağdaki direğe — mantık aynı.</p>
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card analog">
+          <div class="role-head"><span class="role-tag">Analog</span><h3>FM / FM-röle</h3></div>
+          <p class="role-desc">Klasik, en yaygın sistem. Ses, frekans modülasyonuyla taşınır; el telsizi olan herkes erişebilir.</p>
+          <ul class="kv">
+            <li><b>Modülasyon</b><span>FM (NFM, 12.5 kHz)</span></li>
+            <li><b>Tipik ofset</b><span>2m: ±600 kHz · 70cm: ±1.6 / 5 MHz</span></li>
+            <li><b>Erişim</b><span>CTCSS / DCS tonu (isteğe bağlı)</span></li>
+            <li><b>Çağrı</b><span>1750 Hz tone burst veya DTMF</span></li>
+            <li><b>Avantaj</b><span>Ucuz cihaz, geniş uyumluluk</span></li>
+            <li><b>Dezavantaj</b><span>Gürültü, tek görüşme</span></li>
+          </ul>
+        </div>
+
+        <div class="role-card digital">
+          <div class="role-head"><span class="role-tag">Dijital</span><h3>DMR / C4FM / D-STAR</h3></div>
+          <p class="role-desc">Ses sayısallaştırılır. Aynı kanalda iki görüşme (TDMA), metin, GPS ve çağrı işareti bilgisi taşınabilir.</p>
+          <ul class="kv">
+            <li><b>DMR</b><span>2 zaman dilimi (TDMA), renk kodu (Color Code)</span></li>
+            <li><b>C4FM</b><span>Yaesu System Fusion, WIRES-X</span></li>
+            <li><b>D-STAR</b><span>Icom, çağrı işareti yönlendirmeli</span></li>
+            <li><b>Gerekli</b><span>Codeplug + çağrı işareti programı</span></li>
+            <li><b>Avantaj</b><span>Temiz ses, iki kanal, veri</span></li>
+            <li><b>Dezavantaj</b><span>Marka/standart uyumsuzluğu</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>Ofset nasıl hesaplanır?</b> Röle çıkış frekansını dinlersin, gönderirken ofset kadar kaydırırsın.
+        Örnek: çıkış <span class="mono">145.700 MHz</span>, ofset −600 kHz → gönderim <span class="mono">145.100 MHz</span>.
+        Röle kapalıysa simplex: alış ve gönderim aynı frekansta.
+      </div>
+
+      <h3 class="sub-title" style="margin-top:36px">Canlı multi-mode reflektörler (Türkiye)</h3>
+      <p class="note">
+        Reflektör, farklı dijital modları (DMR, C4FM/YSF, D-STAR, NXDN, P25, M17) birbirine bağlayan
+        sunucudur. Aşağıdaki iki sistem TA2KW altyapısında çalışıyor; bağlantı bilgileri
+        sayfalarından alınmıştır ve değişebilir.
+      </p>
+
+      <div class="xlx-grid">
+        <article class="xlx-card">
+          <div class="xlx-head">
+            <h3>XLXYLV</h3>
+            <span class="xlx-loc">Yalova · TA2KW</span>
+          </div>
+          <p class="xlx-desc">Yerel odaklı, hafif ve hızlı reflektör. DMR, YSF ve D-STAR modülleri açık.</p>
+          <ul class="kv">
+            <li><b>DMR</b><span class="mono">XLX_YLV</span></li>
+            <li><b>D-STAR</b><span class="mono">XLXYLVCL</span></li>
+            <li><b>YSF / C4FM</b><span class="mono">YSF28677</span></li>
+            <li><b>URF</b><span class="mono">TR-URF28677</span></li>
+            <li><b>Dashboard</b><span><a class="link" href="https://xlxylv.ta2kw.keenetic.pro/index.php" target="_blank" rel="noopener">xlxylv.ta2kw.keenetic.pro ↗</a></span></li>
+            <li><b>Modüller</b><span>A: DMR/YSF · C: D-STAR</span></li>
+          </ul>
+        </article>
+
+        <article class="xlx-card">
+          <div class="xlx-head">
+            <h3>URF286 / XLX286</h3>
+            <span class="xlx-loc">Türkiye geneli · DMR Türkiye</span>
+          </div>
+          <p class="xlx-desc">Ülke çapında en yoğun kullanılan multi-mode reflektör; 58+ bağlı istasyon.</p>
+          <ul class="kv">
+            <li><b>DMR</b><span class="mono">XLX286</span></li>
+            <li><b>YSF / C4FM</b><span class="mono">URF286</span></li>
+            <li><b>NXDN / P25 / M17</b><span>D modülü (transcoder)</span></li>
+            <li><b>Marka</b><span class="mono">BM2841</span></li>
+            <li><b>Dashboard</b><span><a class="link" href="https://xlx286.dmrturkiye.com" target="_blank" rel="noopener">xlx286.dmrturkiye.com ↗</a></span></li>
+            <li><b>Modüller</b><span>A: DMR/YSF · B: D-PRS · C: D-STAR · D: Multi-mode</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout">
+        <b>Nasıl bağlanılır?</b> DMR el telsizinde codeplug'a reflektörün DMR adını
+        (<span class="mono">XLX286</span> / <span class="mono">XLX_YLV</span>) ve modül harfini yazarsın;
+        YSF cihazında oda adı olarak <span class="mono">URF286</span> veya <span class="mono">YSF28677</span> seçilir.
+        Güncel modül ve talkgroup bilgisini her zaman reflektörün kendi dashboard'ından kontrol et.
+      </div>
+
+      <h3 class="sub-title" style="margin-top:36px">Röle listesi kaynakları</h3>
+      <p class="note">Türkiye'deki rölelerin tam ve güncel listesi için topluluk veritabanları:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kaynak</th><th>Kapsam</th><th>Bağlantı</th></tr></thead>
+          <tbody>
+            <tr><td><b>TA73 Röle Listesi</b></td><td>511 aktif röle · 68 il · FM, DMR, D-STAR, C4FM, APRS, EchoLink · CSV indirme + harita</td><td><a class="link" href="https://ta73.com.tr/roleler" target="_blank" rel="noopener">ta73.com.tr/roleler ↗</a></td></tr>
+            <tr><td><b>DMR Türkiye</b></td><td>DMR röleleri, talkgroup'lar, XLX286, programlama yazılımları</td><td><a class="link" href="https://www.dmrturkiye.com/" target="_blank" rel="noopener">dmrturkiye.com ↗</a></td></tr>
+            <tr><td><b>Amatör Telsizcilik</b></td><td>500+ röle: VHF, UHF, APRS, EchoLink frekans ve tonları</td><td><a class="link" href="https://amatortelsizcilik.com.tr/roleler" target="_blank" rel="noopener">amatortelsizcilik.com.tr/roleler ↗</a></td></tr>
+            <tr><td><b>Radyo Amatörleri</b></td><td>TA röle / EchoLink / APRS listesi, il ve bölge filtresi</td><td><a class="link" href="https://www.radyoamatorleri.com/depo/linkver/html/TA_ROLEeng.html" target="_blank" rel="noopener">radyoamatorleri.com ↗</a></td></tr>
+            <tr><td><b>DARD81</b></td><td>Bölge bölge TA röle listesi</td><td><a class="link" href="https://dard81.org.tr/turkiye-ta-roele-listes/" target="_blank" rel="noopener">dard81.org.tr ↗</a></td></tr>
+            <tr><td><b>Telsizcilik.com</b></td><td>VHF/UHF/DMR röle veritabanı, offset ve ton değerleri</td><td><a class="link" href="https://telsizcilik.com/relays" target="_blank" rel="noopener">telsizcilik.com/relays ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title" style="margin-top:36px">BrandMeister ve RadioID.net</h3>
+      <p class="note">
+        DMR'de görüşebilmek için iki şey gerekir: <b>DMR ID</b> (kimlik) ve <b>BrandMeister</b> ağına bağlı bir röle/hotspot.
+        DMR ID, çağrı işaretinin dijital karşılığıdır; Türkiye ID'leri <span class="mono">286</span> ile başlar.
+      </p>
+
+      <div class="xlx-grid">
+        <article class="xlx-card">
+          <div class="xlx-head"><h3>RadioID.net</h3><span class="xlx-loc">Kimlik veritabanı</span></div>
+          <p class="xlx-desc">Dünya çapında DMR kullanıcı veritabanı. DMR ID başvurusu, çağrı işareti sorgulama ve kullanıcı listesi indirme (CSV) buradan yapılır.</p>
+          <ul class="kv">
+            <li><b>DMR ID başvurusu</b><span>Lisans + çağrı işareti ile</span></li>
+            <li><b>Sorgulama</b><span>Çağrı işareti → DMR ID</span></li>
+            <li><b>Kullanıcı listesi</b><span>Codeplug için CSV indirme</span></li>
+            <li><b>Site</b><span><a class="link" href="https://radioid.net/" target="_blank" rel="noopener">radioid.net ↗</a></span></li>
+          </ul>
+        </article>
+
+        <article class="xlx-card">
+          <div class="xlx-head"><h3>BrandMeister</h3><span class="xlx-loc">DMR ağı</span></div>
+          <p class="xlx-desc">Dünyanın en yaygın DMR ağı. Talkgroup'lar, master sunucular ve kullanıcı self-servis paneli (hesap, hotspot kaydı, statik TG) burada yönetilir.</p>
+          <ul class="kv">
+            <li><b>Ağ</b><span>Talkgroup tabanlı (TG 286 vb.)</span></li>
+            <li><b>Hesap</b><span>Self-servis: DMR ID ile giriş</span></li>
+            <li><b>Türkiye</b><span>TG 286 · bölge ve il grupları</span></li>
+            <li><b>Site</b><span><a class="link" href="https://brandmeister.network/" target="_blank" rel="noopener">brandmeister.network ↗</a></span></li>
+            <li><b>Wiki</b><span><a class="link" href="https://wiki.brandmeister.network/" target="_blank" rel="noopener">wiki.brandmeister.network ↗</a></span></li>
+            <li><b>Canlı TG</b><span><a class="link" href="https://hose.brandmeister.network/" target="_blank" rel="noopener">hose.brandmeister.network ↗</a></span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout">
+        <b>Sıra:</b> 1) <a class="link" href="#dmrid">RadioID.net'ten DMR ID al</a> → 2) BrandMeister'da hesap açıp hotspot/röle kaydını yap →
+        3) Codeplug'a DMR ID, talkgroup ve kanalları gir → 4) İlk test için TG 91 (Worldwide) veya TG 286'yı kullan.
+        Acil durum grupları (286112 / 286911) günlük sohbet için kullanılmaz.
+      </div>
+
+      <h3 class="sub-title" style="margin-top:36px">Analog röleler (örnek tablo)</h3>
+      <p class="note">
+        Analog (FM) rölelerde giriş/çıkış frekansı ve CTCSS tonu belirleyicidir. Aşağıdakiler
+        gerçek listelerden alınmış örneklerdir; tam ve güncel liste için yukarıdaki kaynak sitelere bakın.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>İl</th><th>Röle / konum</th><th>RX (gönder)</th><th>TX (dinle)</th><th>CTCSS</th></tr></thead>
+          <tbody>
+            <tr><td>Adana</td><td>Rüzgarlı Tepe</td><td class="band">145.1000</td><td>145.7000</td><td>88.5 Hz</td></tr>
+            <tr><td>Adana</td><td>Davudi Dağı TRT</td><td class="band">145.1250</td><td>145.7250</td><td>88.5 Hz</td></tr>
+            <tr><td>Adana</td><td>TRAC – Kurttepe (UHF)</td><td class="band">431.5500</td><td>439.1500</td><td>88.5 Hz</td></tr>
+            <tr><td>Ankara</td><td>Elmadağ VHF</td><td class="band">145.0750</td><td>145.6750</td><td>88.5 Hz</td></tr>
+            <tr><td>Ankara</td><td>Dikmen UHF</td><td class="band">431.5750</td><td>439.1750</td><td>88.5 Hz</td></tr>
+            <tr><td>Afyonkarahisar</td><td>Hıdırlık Tepesi</td><td class="band">145.0500</td><td>145.6500</td><td>88.5 Hz</td></tr>
+            <tr><td>Yalova</td><td>ANARAD (UHF)</td><td class="band">431.7750</td><td>439.3750</td><td>77.0 Hz</td></tr>
+            <tr><td>Zonguldak</td><td>Kırat Tepesi</td><td class="band">145.1250</td><td>145.7250</td><td>100.0 Hz</td></tr>
+            <tr><td>Amasya</td><td>Lokman Tepe</td><td class="band">145.0250</td><td>145.6250</td><td>67.0 Hz</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Kaynak: <a class="link" href="https://ta73.com.tr/roleler" target="_blank" rel="noopener">TA73 Röle Listesi</a> · tarih itibarıyla 511 aktif röle.</p>
+
+      <h3 class="sub-title" style="margin-top:36px">Dijital röleler ve talkgroup'lar (DMR Türkiye)</h3>
+      <p class="note">
+        Dijital tarafta frekans kadar <b>Talk Group (TG)</b>, <b>Color Code (CC)</b> ve <b>Time Slot (TS)</b>
+        önemlidir. Türkiye'nin ülke kodu <span class="mono">286</span>; DMR ID'ler de 286 ile başlar.
+      </p>
+
+      <div class="freq-cols">
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Örnek DMR röle</th><th>İl</th><th>RX</th><th>TX</th><th>Çağrı</th></tr></thead>
+              <tbody>
+                <tr><td>YM5KA – Atatürk Parkı</td><td>Adana</td><td class="band">431.5625</td><td>439.1625</td><td>114.8 Hz</td></tr>
+                <tr><td>YM2KRD – AKRAD</td><td>Ankara</td><td class="band">431.5750</td><td>439.1750</td><td>—</td></tr>
+                <tr><td>YM5KKE – Aksaray</td><td>Aksaray</td><td class="band">431.5625</td><td>439.1625</td><td>—</td></tr>
+                <tr><td>YM2KBD – ANARAD</td><td>Yalova</td><td class="band">431.7750</td><td>439.3750</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Dijital rölelerde ton yerine Color Code / Time Slot ve talkgroup kullanılır; çoğu Türkiye rölesi CC1'dir.</p>
+        </div>
+
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Talk Group</th><th>Açıklama</th></tr></thead>
+              <tbody>
+                <tr><td class="band">286</td><td>Türkiye genel çağrı</td></tr>
+                <tr><td class="band">2860–2869</td><td>0–9. bölge sohbet grupları</td></tr>
+                <tr><td class="band">28600</td><td>Multimode Turkey (DMR + D-STAR + YSF)</td></tr>
+                <tr><td class="band">28634</td><td>İstanbul</td></tr>
+                <tr><td class="band">28635</td><td>İzmir</td></tr>
+                <tr><td class="band">28677</td><td>Yalova</td></tr>
+                <tr><td class="band">263286</td><td>Almanya – Türkiye</td></tr>
+                <tr><td class="band">286112 / 286911</td><td>Acil afet</td></tr>
+                <tr><td class="band">91 / 92</td><td>Worldwide / Europe (TS1)</td></tr>
+                <tr><td class="band">99</td><td>Lokal (röle içi, internete çıkmaz)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">İl talkgroup'ları 28600'den başlar (28601 Adana … 28681 Düzce). Kaynak: <a class="link" href="https://www.dmrturkiye.com/konusma-gruplari/" target="_blank" rel="noopener">DMR Türkiye – Konuşma Grupları</a>.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title" style="margin-top:36px">Dijital simplex frekansları</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bant</th><th>C4FM (YSF)</th><th>DMR</th><th>NXDN</th><th>D-STAR</th></tr></thead>
+          <tbody>
+            <tr><td>VHF (2m)</td><td class="band">144.5375</td><td>144.5500 · TG99 · CC1 · TS1</td><td>144.5500 · RAN 1</td><td class="band">144.5625</td></tr>
+            <tr><td>UHF (70cm)</td><td class="band">433.4375</td><td>433.4500 · TG99 · CC1 · TS1</td><td>433.4500 · RAN 1</td><td class="band">433.4625</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARINE & PMR -->
+  <section id="marin" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Marine (deniz) ve PMR446 frekansları</h2>
+        <p>Amatör bandı dışındaki iki yaygın kullanım: deniz VHF kanalları ve lisanssız el telsizi bandı PMR446.</p>
+      </div>
+
+      <div class="freq-cols">
+        <div>
+          <h3 class="sub-title">Marine VHF — uluslararası kanallar</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kanal</th><th>Frekans (MHz)</th><th>Kullanım</th></tr></thead>
+              <tbody>
+                <tr><td class="band">6</td><td>156.300</td><td>Gemi–gemi, arama-kurtarma</td></tr>
+                <tr><td class="band">8</td><td>156.400</td><td>Ticari gemi–gemi</td></tr>
+                <tr><td class="band">9</td><td>156.450</td><td>Marina / liman çağrı</td></tr>
+                <tr><td class="band">10</td><td>156.500</td><td>Ticari gemi–gemi</td></tr>
+                <tr><td class="band">13</td><td>156.650</td><td>Köprü/kanal geçişi (gemi–gemi)</td></tr>
+                <tr><td class="band">16</td><td>156.800</td><td><b>Acil &amp; çağrı</b> — sürekli dinlenir</td></tr>
+                <tr><td class="band">70</td><td>156.525</td><td>DSC (dijital seçmeli çağrı)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Kanal 16 yalnızca acil durum ve çağrı içindir; görüşme hemen çalışma kanalına taşınır. Marine VHF kullanımı sertifika ve tekne kaydına tabidir.</p>
+        </div>
+
+        <div>
+          <h3 class="sub-title">PMR446 — lisanssız</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kanal</th><th>Frekans (MHz)</th><th>Kanal</th><th>Frekans (MHz)</th></tr></thead>
+              <tbody>
+                <tr><td class="band">1</td><td>446.00625</td><td class="band">9</td><td>446.10625</td></tr>
+                <tr><td class="band">2</td><td>446.01875</td><td class="band">10</td><td>446.11875</td></tr>
+                <tr><td class="band">3</td><td>446.03125</td><td class="band">11</td><td>446.13125</td></tr>
+                <tr><td class="band">4</td><td>446.04375</td><td class="band">12</td><td>446.14375</td></tr>
+                <tr><td class="band">5</td><td>446.05625</td><td class="band">13</td><td>446.15625</td></tr>
+                <tr><td class="band">6</td><td>446.06875</td><td class="band">14</td><td>446.16875</td></tr>
+                <tr><td class="band">7</td><td>446.08125</td><td class="band">15</td><td>446.18125</td></tr>
+                <tr><td class="band">8</td><td>446.09375</td><td class="band">16</td><td>446.19375</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">PMR446: 446.0–446.2 MHz, 12.5 kHz kanal aralığı, genelde 0.5 W ERP ile sınırlı ve lisanssız. Türkiye'de bu bandın kullanım koşulları için yetkili kurumun güncel düzenlemesine bakılmalıdır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTEN -->
+  <section id="anten">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Anten yapımı ve şemalar</h2>
+        <p>Ölçüler 145 MHz (2 m) için hesaplandı. Aynı şemayı başka banda uyarlamak için ölçüyü frekansla ters orantılı ölçekle.</p>
+      </div>
+
+      <div class="ant-grid">
+        <figure class="ant-card">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Yarım dalga dipol anten şeması">
+            <line x1="20" y1="90" x2="140" y2="90" stroke="#0b6bcb" stroke-width="5" stroke-linecap="round"/>
+            <line x1="180" y1="90" x2="300" y2="90" stroke="#0b6bcb" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="160" cy="90" r="7" fill="#12b886"/>
+            <line x1="160" y1="97" x2="160" y2="150" stroke="#8fa5bb" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <rect x="130" y="150" width="60" height="26" rx="6" fill="#0c1927" stroke="#2d4560"/>
+            <text x="160" y="168" text-anchor="middle" font-size="11" fill="#e8eef6" font-family="monospace">RX/TX</text>
+            <text x="80" y="72" text-anchor="middle" font-size="11" fill="#9fb4cb">≈ 48 cm</text>
+            <text x="240" y="72" text-anchor="middle" font-size="11" fill="#9fb4cb">≈ 48 cm</text>
+            <text x="160" y="205" text-anchor="middle" font-size="11.5" fill="#8fa5bb">Toplam ≈ 96 cm (λ/2) · besleme 50 Ω</text>
+          </svg>
+          <figcaption>
+            <h3>1. Yarım dalga dipol</h3>
+            <p>En kolay yapılan anten. İki koldan her biri λ/4 ≈ 48 cm; araya 50 Ω koaksiyel bağlanır.</p>
+            <ul class="mini-spec"><li>Tel: 1.5–2.5 mm² bakır</li><li>Boy: 2 × 48 cm</li><li>Kazanç: ≈ 2.1 dBi</li></ul>
+          </figcaption>
+        </figure>
+
+        <figure class="ant-card">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Çeyrek dalga ground plane anten şeması">
+            <line x1="160" y1="20" x2="160" y2="130" stroke="#0b6bcb" stroke-width="5" stroke-linecap="round"/>
+            <line x1="160" y1="130" x2="80" y2="170" stroke="#12b886" stroke-width="4" stroke-linecap="round"/>
+            <line x1="160" y1="130" x2="240" y2="170" stroke="#12b886" stroke-width="4" stroke-linecap="round"/>
+            <line x1="160" y1="130" x2="160" y2="185" stroke="#12b886" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="160" cy="130" r="6" fill="#e8eef6"/>
+            <text x="180" y="80" font-size="11" fill="#9fb4cb">≈ 48 cm</text>
+            <text x="60" y="150" font-size="11" fill="#22d3a0">radyal</text>
+            <text x="160" y="208" text-anchor="middle" font-size="11.5" fill="#8fa5bb">Dikey ≈ 48 cm + 3–4 radyal (yere 45°)</text>
+          </svg>
+          <figcaption>
+            <h3>2. Çeyrek dalga ground plane</h3>
+            <p>Dikey eleman λ/4; karşı ağırlık için 3–4 radyal. Şehir içinde iyi sonuç verir.</p>
+            <ul class="mini-spec"><li>Dikey: 48 cm</li><li>Radyal: 48–50 cm</li><li>Kazanç: ≈ 2–3 dBi</li></ul>
+          </figcaption>
+        </figure>
+
+        <figure class="ant-card">
+          <svg viewBox="0 0 320 220" role="img" aria-label="J kutup anten şeması">
+            <path d="M120 25 V150 Q120 185 155 185 H200" fill="none" stroke="#0b6bcb" stroke-width="5" stroke-linecap="round"/>
+            <line x1="120" y1="95" x2="160" y2="95" stroke="#12b886" stroke-width="4"/>
+            <circle cx="120" cy="95" r="6" fill="#e8eef6"/>
+            <text x="70" y="100" font-size="11" fill="#9fb4cb">besleme</text>
+            <text x="140" y="45" font-size="11" fill="#9fb4cb">λ/2 ≈ 97 cm</text>
+            <text x="210" y="178" font-size="11" fill="#22d3a0">λ/4 ≈ 48 cm</text>
+            <text x="160" y="212" text-anchor="middle" font-size="11.5" fill="#8fa5bb">J-kutup: dirençsiz, ayar besleme noktasından</text>
+          </svg>
+          <figcaption>
+            <h3>3. J-kutup (J-pole)</h3>
+            <p>Dikey iki koldan oluşur, 50 Ω koaksiyel doğrudan bağlanır. Ayar, besleme noktasını kaydırarak yapılır.</p>
+            <ul class="mini-spec"><li>Uzun kol: ≈ 145 cm</li><li>Kısa kol: ≈ 48 cm</li><li>SWR hedefi: &lt; 1.5</li></ul>
+          </figcaption>
+        </figure>
+
+        <figure class="ant-card">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Yagi anten şeması">
+            <line x1="40" y1="110" x2="285" y2="110" stroke="#8fa5bb" stroke-width="4"/>
+            <line x1="70" y1="65" x2="70" y2="155" stroke="#0b6bcb" stroke-width="5" stroke-linecap="round"/>
+            <line x1="140" y1="72" x2="140" y2="148" stroke="#12b886" stroke-width="4" stroke-linecap="round"/>
+            <line x1="190" y1="76" x2="190" y2="144" stroke="#12b886" stroke-width="4" stroke-linecap="round"/>
+            <line x1="240" y1="82" x2="240" y2="138" stroke="#12b886" stroke-width="4" stroke-linecap="round"/>
+            <text x="70" y="176" text-anchor="middle" font-size="10.5" fill="#6fb4ff">reflektör</text>
+            <text x="140" y="60" text-anchor="middle" font-size="10.5" fill="#22d3a0">aktif</text>
+            <text x="215" y="60" text-anchor="middle" font-size="10.5" fill="#22d3a0">direktörler</text>
+            <text x="160" y="205" text-anchor="middle" font-size="11.5" fill="#8fa5bb">Yagi 3 eleman: ≈ 6–8 dBi, yönlü</text>
+          </svg>
+          <figcaption>
+            <h3>4. Yagi (3 eleman)</h3>
+            <p>Yönlü anten; uzak röleye veya DX'e yöneltilir. Elemanlar arası mesafe 0.15–0.2 λ.</p>
+            <ul class="mini-spec"><li>Reflektör: ≈ 104 cm</li><li>Aktif: ≈ 97 cm</li><li>Direktör: ≈ 91 cm</li></ul>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="callout">
+        <b>Kısa dalga boyu formülü:</b> <span class="mono">λ (m) = 300 / f (MHz)</span> — 145 MHz için λ ≈ 2.07 m, λ/4 ≈ 52 cm, λ/2 ≈ 103 cm.
+        Pratikte tel kalınlığı ve çevre yüzünden ölçüyü %3–5 kısaltıp SWR ile ince ayar yapılır.
+      </div>
+
+      <div class="tip-grid">
+        <div class="tip"><b>Ölçüm</b><p>SWR metre veya nanoVNA ile kontrol et. SWR 1.5'in altı iyi, 2'nin üstü sorunlu.</p></div>
+        <div class="tip"><b>Yükseklik</b><p>Anteni mümkünse çatıya ve metal yüzeylerden uzak kur; 1 m bile menzili değiştirir.</p></div>
+        <div class="tip"><b>Bağlantı</b><p>Lehim noktalarını su geçirmez bantla kapat; nem, en sık arıza nedenidir.</p></div>
+        <div class="tip"><b>Güvenlik</b><p>Elektrik hatlarına yaklaşma; fırtınada anteni sök ve toprakla.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELEGRAM -->
+  <section id="telegram" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Telegram grupları</h2>
+        <p>Amatör telsiz toplulukları en çok Telegram'da buluşuyor. Aşağıdaki bağlantılar yer tutucudur — kendi grubunuzu ekleyin.</p>
+      </div>
+      <div class="tg-grid">
+        <a class="tg-card" href="#" data-placeholder="1">
+          <span class="tg-ico">✈️</span>
+          <div><b>[Grup adı 1]</b><span>Genel amatör telsiz sohbeti · [üye sayısı]</span></div>
+        </a>
+        <a class="tg-card" href="#" data-placeholder="1">
+          <span class="tg-ico">✈️</span>
+          <div><b>[Grup adı 2]</b><span>DMR / dijital modlar · codeplug paylaşımı</span></div>
+        </a>
+        <a class="tg-card" href="#" data-placeholder="1">
+          <span class="tg-ico">✈️</span>
+          <div><b>[Grup adı 3]</b><span>Anten ve cihaz yapımı, ikinci el</span></div>
+        </a>
+        <a class="tg-card" href="#" data-placeholder="1">
+          <span class="tg-ico">✈️</span>
+          <div><b>[Grup adı 4]</b><span>Marine / PMR kullanıcıları</span></div>
+        </a>
+      </div>
+      <p class="note" style="margin-top:18px">
+        Grup bağlantısı eklemek için <span class="mono">href</span> alanına <span class="mono">https://t.me/...</span> adresini yazın.
+        Gruba katılmadan önce kurallarını okuyun; çağrı işareti paylaşımı gönüllüdür.
+      </p>
+    </div>
+  </section>
+
+  <!-- MARKALAR -->
+  <section id="markalar">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Telsiz markaları ve modeller</h2>
+        <p>Yeni başlayanların en çok karşılaştığı markalar. Fiyatlar ülkeye, kur ve ikinci el durumuna göre değişir — aşağıdaki bantlar tanıtım amaçlıdır.</p>
+      </div>
+
+      <p class="brand-hint">Model adına tıklayınca üreticinin resmî sayfası yeni sekmede açılır. Model sayfası tek tek değişebildiği için bazı bağlantılar markanın genel ürün sayfasına gider.</p>
+
+      <div class="brand-grid">
+        <article class="brand-card">
+          <div class="brand-head"><span class="brand-badge">Baofeng</span><a class="brand-site" href="https://www.baofengradio.com/" target="_blank" rel="noopener">baofengradio.com ↗</a><span class="brand-flag">Uygun fiyat</span></div>
+          <p class="brand-desc">Hobiye girişin en yaygın kapısı. Çok ucuz el telsizleri; geniş bant dinleme, şarjlı paketler.</p>
+          <ul class="model-list">
+            <li><b><a class="model-link" href="https://www.baofengradio.com/products/uv-5r" target="_blank" rel="noopener">UV-5R</a></b><span>2m/70cm · 5 W · en çok satan giriş modeli</span></li>
+            <li><b><a class="model-link" href="https://www.baofengradio.com/collections/uv-series" target="_blank" rel="noopener">UV-82</a></b><span>2m/70cm · daha sağlam gövde, çift PTT</span></li>
+            <li><b><a class="model-link" href="https://www.baofengradio.com/collections/online-store" target="_blank" rel="noopener">BF-888S</a></b><span>UHF · PMR benzeri kullanım</span></li>
+          </ul>
+          <p class="brand-note">Not: güç ve frekans sınırları yerel mevzuata göre kontrol edilmeli.</p>
+        </article>
+
+        <article class="brand-card">
+          <div class="brand-head"><span class="brand-badge">Yaesu</span><a class="brand-site" href="https://www.yaesu.com/" target="_blank" rel="noopener">yaesu.com ↗</a><span class="brand-flag">Klasik</span></div>
+          <p class="brand-desc">Japon kökenli, amatör camiasında köklü marka. C4FM (System Fusion) dijital modun sahibi.</p>
+          <ul class="model-list">
+            <li><b><a class="model-link" href="https://www.yaesu.com/" target="_blank" rel="noopener">FT-65E</a></b><span>2m/70cm · basit, sağlam el telsizi</span></li>
+            <li><b><a class="model-link" href="https://www.yaesu.com/" target="_blank" rel="noopener">FT-5DR</a></b><span>2m/70cm · C4FM, GPS, APRS</span></li>
+            <li><b><a class="model-link" href="https://www.yaesu.com/" target="_blank" rel="noopener">FT-891</a></b><span>HF/50 MHz · taşınabilir sabit istasyon</span></li>
+          </ul>
+        </article>
+
+        <article class="brand-card">
+          <div class="brand-head"><span class="brand-badge">Icom</span><a class="brand-site" href="https://www.icom.co.jp/world/" target="_blank" rel="noopener">icom.co.jp/world ↗</a><span class="brand-flag">Profesyonel</span></div>
+          <p class="brand-desc">D-STAR dijital sisteminin öncüsü; denizcilik ve profesyonel segmentte güçlü.</p>
+          <ul class="model-list">
+            <li><b><a class="model-link" href="https://www.icom.co.jp/world/products/amateur/" target="_blank" rel="noopener">IC-7300</a></b><span>HF/50 MHz · SDR tabanlı, popüler sabit cihaz</span></li>
+            <li><b><a class="model-link" href="https://www.icom.co.jp/world/products/amateur/" target="_blank" rel="noopener">IC-T10</a></b><span>2m/70cm · dayanıklı el telsizi</span></li>
+            <li><b><a class="model-link" href="https://www.icom.co.jp/world/products/amateur/" target="_blank" rel="noopener">IC-9700</a></b><span>VHF/UHF/23cm · D-STAR, ileri seviye</span></li>
+          </ul>
+        </article>
+
+        <article class="brand-card">
+          <div class="brand-head"><span class="brand-badge">TYT</span><a class="brand-site" href="https://www.tyt888.com/" target="_blank" rel="noopener">tyt888.com ↗</a><span class="brand-flag">DMR</span></div>
+          <p class="brand-desc">Uygun fiyatlı DMR el telsizleriyle dijital moda girişi kolaylaştıran Çin markası.</p>
+          <ul class="model-list">
+            <li><b><a class="model-link" href="https://www.tyt888.com/" target="_blank" rel="noopener">MD-380</a></b><span>UHF DMR · codeplug ile programlanır</span></li>
+            <li><b><a class="model-link" href="https://www.tyt888.com/" target="_blank" rel="noopener">MD-UV380</a></b><span>2m/70cm DMR + analog</span></li>
+            <li><b><a class="model-link" href="https://www.tyt888.com/" target="_blank" rel="noopener">TH-9800</a></b><span>Araç telsizi · quad band</span></li>
+          </ul>
+        </article>
+
+        <article class="brand-card">
+          <div class="brand-head"><span class="brand-badge">AnyTone</span><a class="brand-site" href="https://www.anytone.net/" target="_blank" rel="noopener">anytone.net ↗</a><span class="brand-flag">DMR</span></div>
+          <p class="brand-desc">DMR tarafında geniş codeplug desteği ve ekran/GPS özellikleriyle sevilen marka.</p>
+          <ul class="model-list">
+            <li><b><a class="model-link" href="https://www.anytone.net/" target="_blank" rel="noopener">AT-D878UV II Plus</a></b><span>2m/70cm DMR · GPS, APRS, Bluetooth</span></li>
+            <li><b><a class="model-link" href="https://www.anytone.net/" target="_blank" rel="noopener">AT-D868UV</a></b><span>2m/70cm DMR + analog</span></li>
+            <li><b><a class="model-link" href="https://www.anytone.net/" target="_blank" rel="noopener">AT-D578UV III</a></b><span>Araç telsizi · DMR</span></li>
+          </ul>
+        </article>
+
+        <article class="brand-card">
+          <div class="brand-head"><span class="brand-badge">Motorola</span><a class="brand-site" href="https://www.motorolasolutions.com/" target="_blank" rel="noopener">motorolasolutions.com ↗</a><span class="brand-flag">Kurumsal</span></div>
+          <p class="brand-desc">Profesyonel telsiz pazarının referans markası; DMR altyapısında yaygın, dayanıklı cihazlar.</p>
+          <ul class="model-list">
+            <li><b><a class="model-link" href="https://www.motorolasolutions.com/en_us/products/two-way-radios.html" target="_blank" rel="noopener">DP1400</a></b><span>UHF/VHF · kurumsal DMR/analog</span></li>
+            <li><b><a class="model-link" href="https://www.motorolasolutions.com/en_us/products/two-way-radios.html" target="_blank" rel="noopener">SL2600</a></b><span>DMR · ince gövde, işletme kullanımı</span></li>
+            <li><b><a class="model-link" href="https://www.motorolasolutions.com/en_us/products/two-way-radios.html" target="_blank" rel="noopener">GM360</a></b><span>Araç telsizi · filo kullanımı</span></li>
+          </ul>
+        </article>
+
+        <article class="brand-card">
+          <div class="brand-head"><span class="brand-badge">Aselsan</span><a class="brand-site" href="https://www.aselsan.com/tr" target="_blank" rel="noopener">aselsan.com/tr ↗</a><span class="brand-flag">Yerli</span></div>
+          <p class="brand-desc">Türkiye'nin savunma elektroniği kuruluşu; profesyonel/kurumsal telsizler üretir. Hobi segmentine yönelik değildir.</p>
+          <ul class="model-list">
+            <li><b>Kurumsal el telsizleri</b><span>Güvenlik ve kamu kullanımı</span></li>
+            <li><b>Araç/kampanya sistemleri</b><span>Filo haberleşmesi</span></li>
+          </ul>
+          <p class="brand-note">Amatör bandında kullanım için lisans ve yetkili kurum onayı gerekir; amatör hobi için önerilmez.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <b>Seçim ipucu:</b> Sadece konuşmak için 2m/70cm el telsizi yeter. Dijital (DMR) istiyorsan
+        aynı markanın codeplug ekosistemine bak — röleler genelde tek bir standartta (DMR/C4FM/D-STAR) çalışır.
+        İkinci elde batarya sağlığı ve programlama kablosunun varlığını mutlaka sor.
+      </div>
+
+      <h3 class="sub-title" style="margin-top:40px">Programlama yazılımları (codeplug / firmware)</h3>
+      <p class="note">
+        Telsizlerin kanal listesi (codeplug) ve firmware'i markanın kendi yazılımıyla programlanır.
+        Aşağıdaki tablo hangi markada hangi yazılımın kullanıldığını gösterir; indirme bağlantıları
+        üreticinin kendi sitesine veya resmî dağıtım kanalına gider. Yazılım sürümü cihazın
+        model ve firmware sürümüyle uyumlu olmalı — uyumsuz yazılım cihazı kilitleyebilir.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Marka</th>
+              <th>Yazılım</th>
+              <th>Model / kapsam</th>
+              <th>Platform</th>
+              <th>Bağlantı</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="band">Baofeng</td>
+              <td><b>CHIRP</b> (ücretsiz, açık kaynak)</td>
+              <td>UV-5R, UV-82, BF-888S ve çoğu model</td>
+              <td>Windows · macOS · Linux</td>
+              <td><a class="link" href="https://chirp.danplanet.com/" target="_blank" rel="noopener">chirp.danplanet.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">Yaesu</td>
+              <td><b>ADMS</b> serisi (modele göre)</td>
+              <td>FT-65, FT-5D/5DR, FT-891 vb.</td>
+              <td>Windows</td>
+              <td><a class="link" href="https://www.yaesu.com/" target="_blank" rel="noopener">yaesu.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">Icom</td>
+              <td><b>CS-</b> serisi (CS-7300 vb.)</td>
+              <td>IC-7300, IC-9700, IC-T10 vb.</td>
+              <td>Windows</td>
+              <td><a class="link" href="https://www.icomjapan.com/support/" target="_blank" rel="noopener">icomjapan.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">TYT</td>
+              <td><b>TYT CPS</b> (model bazlı)</td>
+              <td>MD-380, MD-UV380, TH-9800</td>
+              <td>Windows</td>
+              <td><a class="link" href="https://www.tyt888.com/" target="_blank" rel="noopener">tyt888.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">AnyTone</td>
+              <td><b>AnyTone CPS</b></td>
+              <td>AT-D878UV II, D868UV, D578UV</td>
+              <td>Windows</td>
+              <td><a class="link" href="https://www.anytone.net/" target="_blank" rel="noopener">anytone.net ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">Motorola</td>
+              <td><b>MOTOTRBO CPS</b> · <b>Radio Management</b></td>
+              <td>DP1400, SL2600, GM360 vb.</td>
+              <td>Windows</td>
+              <td><a class="link" href="https://www.motorolasolutions.com/" target="_blank" rel="noopener">motorolasolutions.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">Aselsan</td>
+              <td><b>Kurumsal programlama yazılımı</b> (yetkili erişim)</td>
+              <td>Aselsan profesyonel telsiz ailesi</td>
+              <td>Windows</td>
+              <td><a class="link" href="https://www.aselsan.com/" target="_blank" rel="noopener">aselsan.com ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="soft-tools">
+        <div class="soft-item">
+          <b>CHIRP</b>
+          <span>Birden çok markayı tek programdan yöneten ücretsiz açık kaynak yazılım. Baofeng ve birçok Çin cihazı için ilk tercih.</span>
+        </div>
+        <div class="soft-item">
+          <b>Codeplug nedir?</b>
+          <span>Kanallar, frekanslar, tonlar, röle ve talkgroup ayarlarını içeren dosya. Yedek almak için mutlaka sakla.</span>
+        </div>
+        <div class="soft-item">
+          <b>Programlama kablosu</b>
+          <span>Genelde USB–seri dönüştürücülü (CH340/FTDI) kablo gerekir. Sürücüsünü yüklemeden bağlantı kurulmaz.</span>
+        </div>
+        <div class="soft-item">
+          <b>Firmware güncelleme</b>
+          <span>Modelin resmî sürümünü kullan; güncelleme sırasında cihazı kapatma, yoksa cihaz açılmaz hale gelebilir.</span>
+        </div>
+      </div>
+
+      <p class="note" style="margin-top:16px">
+        ⚠️ Bilinmeyen sitelerden "modifiye firmware" veya "genişletilmiş bant" yazılımı indirmeyin —
+        cihazı bozabilir ve yerel mevzuatı ihlal edebilir. Programlamadan önce cihazın yasal frekans
+        sınırları içinde kaldığını doğrula.
+      </p>
+
+      <h3 class="sub-title" style="margin-top:40px">Firmware: nereden ve nasıl güncellenir?</h3>
+      <p class="note">
+        Firmware, telsizin içindeki işletim sistemidir. Üretici her modelde farklı bir güncelleme yolu
+        kullanır; aşağıdaki tablo hangi markada nasıl güncellendiğini gösterir. Firmware yalnızca
+        üreticinin resmî kanalından indirilir.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Marka</th>
+              <th>Firmware kaynağı</th>
+              <th>Güncelleme aracı</th>
+              <th>Dikkat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="band">Baofeng</td>
+              <td>Üretici sitesi / resmî satıcı · modelin sürüm notu</td>
+              <td>Firmware yükleme programı (modele göre) veya CHIRP ile yedek + geri yükleme</td>
+              <td><span class="badge warn">Donanım revizyonu önemli</span></td>
+            </tr>
+            <tr>
+              <td class="band">Yaesu</td>
+              <td>Yaesu destek sayfası (modelin kendi sayfası)</td>
+              <td>Yükleme yazılımı (ör. FT-5D için ayrı güncelleyici)</td>
+              <td><span class="badge">Sürüm notunu oku</span></td>
+            </tr>
+            <tr>
+              <td class="band">Icom</td>
+              <td>Icom destek sayfası (firmware bölümü)</td>
+              <td>SD kart ile güncelleme (IC-7300, IC-9700 gibi modellerde)</td>
+              <td><span class="badge">Kesintisiz güç şart</span></td>
+            </tr>
+            <tr>
+              <td class="band">TYT</td>
+              <td>TYT resmî sitesi / yetkili distribütör</td>
+              <td>Model CPS içindeki firmware yükleme aracı</td>
+              <td><span class="badge warn">Uyumsuz sürüm cihazı kilitler</span></td>
+            </tr>
+            <tr>
+              <td class="band">AnyTone</td>
+              <td>AnyTone resmî sitesi (model sayfası)</td>
+              <td>CPS içindeki "Firmware Update" aracı</td>
+              <td><span class="badge">Önce codeplug yedeği al</span></td>
+            </tr>
+            <tr>
+              <td class="band">Motorola</td>
+              <td>Motorola Solutions / yetkili bayi (MOTOTRBO)</td>
+              <td>CPS veya Radio Management ile</td>
+              <td><span class="badge warn">Yetkili erişim gerekir</span></td>
+            </tr>
+            <tr>
+              <td class="band">Aselsan</td>
+              <td>Yalnızca yetkili kurum / servis üzerinden</td>
+              <td>Kurumsal programlama yazılımı</td>
+              <td><span class="badge warn">Kullanıcıya kapalı</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fw-steps">
+        <div class="fw-step"><span class="fw-num">1</span><div><b>Model ve sürümü yaz</b><span>Menüden firmware sürümünü not al; donanım revizyonu (V1/V2 vb.) da önemli.</span></div></div>
+        <div class="fw-step"><span class="fw-num">2</span><div><b>Codeplug yedeği al</b><span>CPS/CHIRP ile mevcut kanal listeni dosya olarak kaydet.</span></div></div>
+        <div class="fw-step"><span class="fw-num">3</span><div><b>Yalnızca resmî dosyayı indir</b><span>Üreticinin kendi sitesindeki model sayfasından; üçüncü taraf "mod" paketlerinden kaçın.</span></div></div>
+        <div class="fw-step"><span class="fw-num">4</span><div><b>Güç ve kablo sabit olsun</b><span>Dolu batarya veya adaptör kullan; güncelleme sırasında kabloyu çıkarma, cihazı kapatma.</span></div></div>
+        <div class="fw-step"><span class="fw-num">5</span><div><b>Sonrası kontrol</b><span>Açılış sürümünü doğrula, codeplug'u geri yükle ve SWR/kanal testini yap.</span></div></div>
+      </div>
+
+      <p class="note" style="margin-top:16px">
+        ⚠️ Yanlış veya yarıda kesilen firmware güncellemesi cihazı "brick" durumuna getirebilir; kurtarma
+        çoğu modelde servis gerektirir. Garantisi devam eden cihazlarda güncellemeyi servise bırakmak daha güvenlidir.
+      </p>
+    </div>
+  </section>
+
+  <!-- VİDEOLAR -->
+  <section id="videolar" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Videolar</h2>
+        <p>Amatör telsizciliği anlatan video seçkisi. Kartlar YouTube arama sonuçlarına gider; aşağıya kendi videolarınızı gömebilirsiniz.</p>
+      </div>
+
+      <div class="video-grid">
+        <a class="video-card" href="https://www.youtube.com/results?search_query=amat%C3%B6r+telsizcilik+nedir" target="_blank" rel="noopener">
+          <div class="thumb"><span class="play">▶</span><span class="dur">Seçki</span></div>
+          <div class="video-body"><b>Amatör telsizcilik nedir?</b><span>Temeller · başlangıç rehberi</span></div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=amat%C3%B6r+telsiz+ehliyeti+s%C4%B1nav%C4%B1" target="_blank" rel="noopener">
+          <div class="thumb"><span class="play">▶</span><span class="dur">Seçki</span></div>
+          <div class="video-body"><b>Ehliyet ve sınav süreci</b><span>Belge · çağrı işareti</span></div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=dipol+anten+yap%C4%B1m%C4%B1+2m" target="_blank" rel="noopener">
+          <div class="thumb"><span class="play">▶</span><span class="dur">Seçki</span></div>
+          <div class="video-body"><b>Dipol anten yapımı</b><span>Ölçü · lehim · SWR ayarı</span></div>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/results?search_query=DMR+codeplug+ba%C5%9Flang%C4%B1%C3%A7" target="_blank" rel="noopener">
+          <div class="thumb"><span class="play">▶</span><span class="dur">Seçki</span></div>
+          <div class="video-body"><b>DMR codeplug nasıl yazılır?</b><span>Dijital · röle programlama</span></div>
+        </a>
+      </div>
+
+      <h3 class="sub-title" style="margin-top:34px">Kendi videonuzu gömün</h3>
+      <p class="note" style="margin-bottom:14px">
+        Aşağıdaki alana bir YouTube video kimliği (ör. <span class="mono">dQw4w9WgXcQ</span>) yazın;
+        sayfa videoyu kart olarak gösterecek. Gömme izni kapalı videolar oynatılmaz.
+      </p>
+      <div class="embed-tool">
+        <input id="yt-id" type="text" placeholder="YouTube video kimliği veya linki" aria-label="YouTube video kimliği">
+        <button class="btn btn-primary" type="button" id="yt-add">Videoyu Ekle</button>
+      </div>
+      <div id="yt-list" class="video-grid" style="margin-top:20px"></div>
+    </div>
+  </section>
+
+  <!-- ARAÇLAR -->
+  <section id="araclar" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Araçlar</h2>
+        <p>Hesap makinesi, çevirici ve kod çözücü — hepsi tarayıcında çalışır, hiçbir veri gönderilmez.</p>
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool-card">
+          <h3>Frekans &amp; ofset hesaplayıcı</h3>
+          <p class="tool-sub">Röle çıkış frekansını ve ofseti gir; gönderim frekansını bul.</p>
+          <div class="tool-row">
+            <div class="field">
+              <label for="fo-tx">Röle çıkışı (dinlediğin) MHz</label>
+              <input id="fo-tx" type="number" step="0.0001" value="145.700" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="fo-offset">Ofset (MHz)</label>
+              <select id="fo-offset">
+                <option value="-0.6">−0.600 (2m)</option>
+                <option value="0.6">+0.600 (2m)</option>
+                <option value="-7.6">−7.6 (70cm)</option>
+                <option value="7.6">+7.6 (70cm)</option>
+                <option value="-5">−5.0 (70cm)</option>
+                <option value="5">+5.0 (70cm)</option>
+                <option value="0">Simplex (0)</option>
+              </select>
+            </div>
+          </div>
+          <div class="tool-out">
+            <div><span>Gönderim (RX)</span><b id="fo-rx">—</b></div>
+            <div><span>Dinleme (TX)</span><b id="fo-txc">—</b></div>
+            <div><span>Bant</span><b id="fo-band">—</b></div>
+          </div>
+          <p class="tool-note">RX = telsizinden gönderdiğin, TX = telsizinde dinlediğin frekans.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>Anten uzunluğu hesaplayıcı</h3>
+          <p class="tool-sub">Frekansı gir; λ, çeyrek ve yarım dalga ölçülerini al.</p>
+          <div class="tool-row">
+            <div class="field">
+              <label for="ant-f">Frekans (MHz)</label>
+              <input id="ant-f" type="number" step="0.01" value="145.500" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ant-k">Kısalma faktörü</label>
+              <select id="ant-k">
+                <option value="1">1.00 (teorik)</option>
+                <option value="0.95" selected>0.95 (tel anten)</option>
+                <option value="0.93">0.93 (kalın tel)</option>
+                <option value="0.9">0.90 (tüp/bakır boru)</option>
+              </select>
+            </div>
+          </div>
+          <div class="tool-out">
+            <div><span>Dalga boyu λ</span><b id="ant-l">—</b></div>
+            <div><span>λ/4 (çeyrek dalga)</span><b id="ant-q">—</b></div>
+            <div><span>λ/2 (yarım dalga, toplam)</span><b id="ant-h">—</b></div>
+            <div><span>Dipol kolu (λ/4 × 2)</span><b id="ant-d">—</b></div>
+            <div><span>Yagi reflektör / aktif / direktör</span><b id="ant-y">—</b></div>
+          </div>
+          <p class="tool-note">Pratikte ölçüyü %3–5 kısaltıp SWR ile ince ayar yapılır.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>Q kod &amp; NATO fonetik çevirici</h3>
+          <p class="tool-sub">Çağrı işaretini veya kısa metni fonetik alfabeyle yaz.</p>
+          <div class="field">
+            <label for="nat-in">Metin / çağrı işareti</label>
+            <input id="nat-in" type="text" value="TA2IW" placeholder="TA2IW">
+          </div>
+          <div class="tool-out"><div style="display:block"><b id="nat-out" style="font-family:inherit;font-size:15px;color:var(--ink);font-weight:600">—</b></div></div>
+          <div class="field" style="margin-top:14px">
+            <label for="q-search">Q kodu ara</label>
+            <input id="q-search" type="search" placeholder="QTH, QRM, 73…">
+          </div>
+          <div class="tool-out" id="q-out" style="max-height:160px;overflow:auto"></div>
+        </article>
+
+        <article class="tool-card">
+          <h3>Mors çevirici</h3>
+          <p class="tool-sub">Metni morsa, morsu metne çevir. Nokta <span class="mono">.</span> çizgi <span class="mono">-</span>.</p>
+          <div class="field">
+            <label for="morse-in">Metin</label>
+            <input id="morse-in" type="text" value="TA2IW 73" placeholder="SOS TA2IW">
+          </div>
+          <div class="tool-out"><div style="display:block"><b id="morse-out" style="font-family:var(--mono);font-size:16px;letter-spacing:.14em;color:#7fbcf5">—</b></div></div>
+          <div class="field" style="margin-top:14px">
+            <label for="morse-rev">Mors → metin</label>
+            <input id="morse-rev" type="text" placeholder="-. .-  ..--- .--">
+          </div>
+          <div class="tool-out"><div style="display:block"><b id="morse-rev-out" style="font-family:var(--mono);font-size:16px;color:var(--ink)">—</b></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EHLİYET & SINAV -->
+  <section id="sinav">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Ehliyet &amp; sınav</h2>
+        <p>Sınavda çıkan konular ve 10 soruluk ücretsiz deneme testi. Sınav kuralları ülkeye ve yıla göre değişir.</p>
+      </div>
+
+      <div class="exam-grid">
+        <div>
+          <h3 class="sub-title">Sınav konuları</h3>
+          <div class="topic-list">
+            <div class="topic"><b>Temel elektrik &amp; elektronik</b><span>Ohm kanunu, güç, direnç, bobin/kondansatör, yarı iletkenler</span></div>
+            <div class="topic"><b>Frekans &amp; dalga</b><span>Dalga boyu, modülasyon (AM/FM/SSB), bant genişliği</span></div>
+            <div class="topic"><b>Anten &amp; besleme</b><span>Dipol, yagi, koaksiyel, SWR, dengeli hat</span></div>
+            <div class="topic"><b>İşletme &amp; prosedür</b><span>Çağrı işareti, Q kodları, CQ, acil trafik, bant planı</span></div>
+            <div class="topic"><b>Güvenlik &amp; yönetmelik</b><span>RF maruziyeti, elektrik güvenliği, lisans sınırları</span></div>
+            <div class="topic"><b>Parazit &amp; girişim</b><span>QRM/QRN, filtreler, topraklama, TVI</span></div>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <h3 class="sub-title">Deneme testi (10 soru)</h3>
+          <div id="quiz"></div>
+          <div class="quiz-footer">
+            <button class="btn btn-primary" type="button" id="quiz-check">Cevapları kontrol et</button>
+            <button class="btn btn-ghost" type="button" id="quiz-reset">Yeniden başla</button>
+            <span id="quiz-score" class="quiz-score"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORS -->
+  <section id="mors" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Mors (CW) dersleri</h2>
+        <p>Harfleri dinle, sesli mors çalar ile pratik yap. Mors hâlâ HF'te en verimli modlardan biri.</p>
+      </div>
+
+      <div class="morse-layout">
+        <div class="morse-table-wrap">
+          <div class="table-wrap">
+            <table class="morse-table" id="morse-table">
+              <thead><tr><th>Harf</th><th>Mors</th><th>Harf</th><th>Mors</th><th>Harf</th><th>Mors</th><th>Harf</th><th>Mors</th></tr></thead>
+              <tbody id="morse-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="morse-player">
+          <h3 class="sub-title">Sesli mors çalar</h3>
+          <div class="field">
+            <label for="morse-play-text">Metin</label>
+            <input id="morse-play-text" type="text" value="CQ CQ CQ DE TA2IW" placeholder="SOS">
+          </div>
+          <div class="tool-row">
+            <div class="field">
+              <label for="morse-wpm">Hız (WPM)</label>
+              <input id="morse-wpm" type="number" min="5" max="40" value="12">
+            </div>
+            <div class="field">
+              <label for="morse-tone">Ton (Hz)</label>
+              <input id="morse-tone" type="number" min="300" max="1200" step="10" value="700">
+            </div>
+          </div>
+          <div class="morse-buttons">
+            <button class="btn btn-primary" type="button" id="morse-play">▶ Çal</button>
+            <button class="btn btn-ghost" type="button" id="morse-stop">■ Durdur</button>
+          </div>
+          <div class="morse-preview" id="morse-preview"></div>
+          <p class="tool-note">Ses tarayıcıda üretilir. Kulaklıkla ve kısa seanslarla çalışmak en verimlisi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APRS & DİJİTAL -->
+  <section id="dijital">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>APRS &amp; dijital modlar</h2>
+        <p>Hangi dijital sistem ne yapar, hangi cihaz gerekir? Karşılaştırma tablosu ve hotspot kurulumu.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mod</th><th>Ne yapar</th><th>Gereken cihaz</th><th>Notlar</th></tr></thead>
+          <tbody>
+            <tr><td class="band">APRS</td><td>Konum, telemetri, kısa mesaj</td><td>APRS destekli telsiz veya TNC</td><td>144.800 MHz · Türkiye'de yaygın iGate ağı</td></tr>
+            <tr><td class="band">DMR</td><td>Ses + kısa mesaj, 2 konuşma/kanal</td><td>DMR telsiz + codeplug</td><td>BrandMeister · TG 286 · CC1</td></tr>
+            <tr><td class="band">C4FM (YSF)</td><td>Ses + veri, marka uyumlu</td><td>Yaesu System Fusion</td><td>WIRES-X · URF286</td></tr>
+            <tr><td class="band">D-STAR</td><td>Ses + veri, çağrı işareti yönlendirme</td><td>Icom D-STAR telsiz</td><td>XLX286 C modülü · DPlus/DExtra</td></tr>
+            <tr><td class="band">NXDN / P25</td><td>Profesyonel dijital ses</td><td>NXDN/P25 telsiz</td><td>URF286 D modülü (transcoder)</td></tr>
+            <tr><td class="band">M17</td><td>Açık kaynak dijital ses</td><td>M17 uyumlu cihaz/hotspot</td><td>Topluluk projesi, açık standart</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title" style="margin-top:36px">Hotspot kurulumu (MMDVM / Pi-Star)</h3>
+      <div class="fw-steps">
+        <div class="fw-step"><span class="fw-num">1</span><div><b>Donanım</b><span>Raspberry Pi Zero 2 W + MMDVM modem kartı (veya hazır hotspot) + microSD.</span></div></div>
+        <div class="fw-step"><span class="fw-num">2</span><div><b>Pi-Star imajı</b><span>Resmî imajı SD karta yaz, ilk açılışta Wi-Fi ayarını yap.</span></div></div>
+        <div class="fw-step"><span class="fw-num">3</span><div><b>Kimlik</b><span>Configuration'da çağrı işareti + DMR ID gir; BrandMeister için ağ seçimini yap.</span></div></div>
+        <div class="fw-step"><span class="fw-num">4</span><div><b>Mod ve frekans</b><span>Hotspot'un yayın frekansını (ör. 433.450 MHz) telsizine simplex kanal olarak ekle.</span></div></div>
+        <div class="fw-step"><span class="fw-num">5</span><div><b>Test</b><span>TG 91 (Worldwide) veya TG 286 ile kısa bir çağrı yap; dashboard'da aktiviteyi gör.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QSL -->
+  <section id="qsl" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>QSL kartı</h2>
+        <p>Görüşmenin yazılı kanıtı. Geleneksel kartpostal, eQSL ve LOTW — hangisi ne işe yarar?</p>
+      </div>
+
+      <div class="cards">
+        <article class="card"><div class="ico">✉️</div><h3>Klasik QSL</h3><p>Matbu kartpostal; çoğu ülkede büro (QSL bureau) üzerinden ya da doğrudan gönderilir. Pul masrafı ve bekleme süresi vardır.</p></article>
+        <article class="card"><div class="ico">💻</div><h3>eQSL / LOTW</h3><p>Dijital onay sistemleri. LOTW (ARRL) yarışma ve ödüller için geçerlidir; eQSL daha hızlı ama resmî tanınırlığı sınırlı.</p></article>
+        <article class="card"><div class="ico">📝</div><h3>Kartta ne olmalı?</h3><p>Çağrı işaretleri, tarih/saat (UTC), frekans, mod, RST raporu, konum. Eksik bilgi kartı geçersiz kılar.</p></article>
+      </div>
+
+      <div class="qsl-builder">
+        <h3 class="sub-title">Basit QSL kart şablonu</h3>
+        <div class="qsl-card" id="qsl-card">
+          <div class="qsl-head"><span class="qsl-call" id="qsl-c1">TA2IW</span><span class="qsl-to" id="qsl-c2">TO RADIO: —</span></div>
+          <div class="qsl-body">
+            <div><span>Date / UTC</span><b id="qsl-c3">—</b></div>
+            <div><span>Freq</span><b id="qsl-c4">—</b></div>
+            <div><span>Mode</span><b id="qsl-c5">—</b></div>
+            <div><span>RST</span><b id="qsl-c6">—</b></div>
+          </div>
+          <div class="qsl-foot">73 · TA2IW</div>
+        </div>
+        <div class="qsl-form">
+          <div class="tool-row">
+            <div class="field"><label for="q-to">Görüşülen istasyon</label><input id="q-to" type="text" placeholder="TB2THM" value="TB2THM"></div>
+            <div class="field"><label for="q-date">Tarih / UTC</label><input id="q-date" type="text" placeholder="12.04.2026 18:32" value="12.04.2026 18:32"></div>
+          </div>
+          <div class="tool-row">
+            <div class="field"><label for="q-freq">Frekans (MHz)</label><input id="q-freq" type="text" value="145.700"></div>
+            <div class="field"><label for="q-mode">Mod</label><input id="q-mode" type="text" value="FM"></div>
+          </div>
+          <div class="field"><label for="q-rst">RST raporu</label><input id="q-rst" type="text" value="59"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACİL DURUM -->
+  <section id="acil">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Acil durum haberleşmesi</h2>
+        <p>Afet anında telefon şebekesi çöktüğünde amatör telsiz hayat kurtarır. Önceden hazır ol.</p>
+      </div>
+
+      <div class="emergency-grid">
+        <div class="em-card">
+          <h3>Önceden yapılacaklar</h3>
+          <ul class="ticks">
+            <li>Dolu batarya, yedek batarya ve powerbank bulundur.</li>
+            <li>Telsizini simplex ve yerel röle kanallarıyla programla.</li>
+            <li>Kağıda yazılı frekans listesi taşı (telefon şarjı bitebilir).</li>
+            <li>Yakınlarına çağrı işaretini ve buluşma planını söyle.</li>
+            <li>Kulübünün acil durum planına katıl.</li>
+          </ul>
+        </div>
+        <div class="em-card">
+          <h3>Acil trafik kuralları</h3>
+          <ul class="ticks">
+            <li><b>MAYDAY</b> — hayati tehlike: "MAYDAY MAYDAY MAYDAY" + çağrı işareti + konum + durum.</li>
+            <li><b>PAN PAN</b> — aciliyet var, hayati tehlike yok.</li>
+            <li><b>SECURITE</b> — güvenlik uyarısı (hava/deniz).</li>
+            <li>Acil trafik varken bant sessiz kalır; sadece acil için konuşulur.</li>
+            <li>Net kontrolü (net control) isteyen istasyonu kısa ve net yanıtla.</li>
+          </ul>
+        </div>
+        <div class="em-card">
+          <h3>Hazır frekans planı</h3>
+          <ul class="ticks">
+            <li>2m çağrı: <span class="mono">145.500</span> · simplex</li>
+            <li>70cm çağrı: <span class="mono">433.500</span> · simplex</li>
+            <li>DMR acil: <span class="mono">TG 286112</span> / <span class="mono">286911</span></li>
+            <li>APRS: <span class="mono">144.800</span></li>
+            <li>Yerel röle: bölgendeki FM röleyi önceden kanala yaz.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Acil durumlarda 112'yi aramak her zaman ilk adımdır; amatör telsiz destekleyici bir araçtır, yerine geçmez.</p>
+    </div>
+  </section>
+
+  <!-- TAKVİM -->
+  <section id="takvim" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Etkinlik takvimi</h2>
+        <p>Düzenli çevrimler ve yıl içindeki önemli amatör telsiz etkinlikleri.</p>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-item"><span class="cal-day">Her hafta</span><b>Sayısal modlar çevrimi</b><span>DMR / YSF üzerinden, akşam saatlerinde</span></div>
+        <div class="cal-item"><span class="cal-day">Her ay</span><b>Kulüp buluşması</b><span>İlk cumartesi 14:00 — yerel kulüp</span></div>
+        <div class="cal-item"><span class="cal-day">Nisan</span><b>WARD — Dünya Amatör Telsiz Günü</b><span>18 Nisan · tanıtım etkinlikleri</span></div>
+        <div class="cal-item"><span class="cal-day">Haziran</span><b>ARRL Field Day</b><span>Saha kurulumu ve acil durum tatbikatı</span></div>
+        <div class="cal-item"><span class="cal-day">Eylül</span><b>Saha günü / tatbikat</b><span>Taşınabilir istasyon denemesi</span></div>
+        <div class="cal-item"><span class="cal-day">Aralık</span><b>Yıl sonu çevrimi</b><span>Röle üzerinden toplu görüşme</span></div>
+      </div>
+      <p class="note">Tarihler örnektir; kesin program için kulüp duyurularını takip et.</p>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Duyurular</h2>
+        <p>Yeni röleler, firmware sürümleri ve rehber güncellemeleri. Aşağıdaki kartlar örnek duyurulardır.</p>
+      </div>
+      <div class="blog-grid">
+        <article class="blog-card"><span class="blog-tag">Röle</span><h3>[Duyuru başlığı]</h3><p>Yeni açılan röle, frekans ve ton bilgisi. Buraya kısa bir açıklama yazın.</p><span class="blog-date">[tarih]</span></article>
+        <article class="blog-card"><span class="blog-tag">Firmware</span><h3>[Duyuru başlığı]</h3><p>Model firmware güncellemesi ve dikkat edilecekler.</p><span class="blog-date">[tarih]</span></article>
+        <article class="blog-card"><span class="blog-tag">Etkinlik</span><h3>[Duyuru başlığı]</h3><p>Yaklaşan çevrim veya saha günü duyurusu.</p><span class="blog-date">[tarih]</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÖZLÜK -->
+  <section id="sozluk" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Amatör telsiz sözlüğü</h2>
+        <p>Terimleri ara: QRM, dipol, SWR, hotspot, codeplug ve daha fazlası.</p>
+      </div>
+      <div class="glossary-search">
+        <input id="glossary-input" type="search" placeholder="Terim ara…" aria-label="Sözlükte ara">
+      </div>
+      <div class="glossary" id="glossary"></div>
+    </div>
+  </section>
+
+  <!-- CODEPLUG -->
+  <section id="codeplug">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Codeplug üretici (CSV)</h2>
+        <p>Çağrı işaretini ve rölelerini gir; CHIRP gibi programlara aktarabileceğin kanal listesini indir.</p>
+      </div>
+
+      <div class="cp-layout">
+        <div class="cp-form">
+          <div class="tool-row">
+            <div class="field"><label for="cp-call">Çağrı işareti</label><input id="cp-call" type="text" value="TA2IW"></div>
+            <div class="field"><label for="cp-tone">CTCSS tonu (Hz)</label><input id="cp-tone" type="text" value="88.5"></div>
+          </div>
+
+          <div id="cp-relays">
+            <div class="cp-row">
+              <input class="cp-name" type="text" value="ROLE 1" aria-label="Kanal adı">
+              <input class="cp-freq" type="number" step="0.0001" value="145.700" aria-label="Çıkış frekansı">
+              <input class="cp-off" type="number" step="0.1" value="-0.6" aria-label="Ofset">
+            </div>
+            <div class="cp-row">
+              <input class="cp-name" type="text" value="ROLE 2" aria-label="Kanal adı">
+              <input class="cp-freq" type="number" step="0.0001" value="433.700" aria-label="Çıkış frekansı">
+              <input class="cp-off" type="number" step="0.1" value="-7.6" aria-label="Ofset">
+            </div>
+          </div>
+
+          <div class="cp-actions">
+            <button class="btn btn-primary" type="button" id="cp-build">CSV oluştur ve indir</button>
+            <span class="cp-count" id="cp-count"></span>
+          </div>
+          <p class="tool-note">Sütunlar: Kanal Adi, RX (MHz), TX (MHz), CTCSS, Mod. Simplex ve APRS kanalları otomatik eklenir.</p>
+        </div>
+
+        <div class="cp-preview">
+          <label for="cp-out" class="cp-label">Önizleme</label>
+          <textarea id="cp-out" rows="12" readonly placeholder="CSV oluştur'a bastığında burada görünür…"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DİJİTAL UYGULAMALAR -->
+  <section id="uygulamalar" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Dijital uygulamalar: QSO One &amp; DroidStar</h2>
+        <p>El telsizi veya hotspot olmadan da DMR, D-STAR, YSF, M17 ve AllStarLink ağlarına telefon ya da bilgisayardan bağlanabilirsin.</p>
+      </div>
+
+      <div class="app-grid">
+        <article class="app-card">
+          <div class="app-head">
+            <span class="app-ico">📱</span>
+            <div>
+              <h3>QSO One</h3>
+              <p>KD8JKK tarafından geliştirilen, ücretsiz çok ağlı uygulama. AllStarLink, EchoLink, DMR (BrandMeister, TGIF, FreeDMR…), System Fusion, M17 ve P25 ağlarına tek yerden bağlanır.</p>
+            </div>
+          </div>
+          <ul class="ticks">
+            <li>Android 8.0+ · Windows 10/11 (64-bit) · iPhone</li>
+            <li>Windows'ta UDP 4569 açık olmalı, 4 GB RAM önerilir</li>
+            <li>macOS ve Linux sürümleri henüz geliştirme aşamasında</li>
+          </ul>
+          <div class="dl-list">
+            <a class="dl-link" href="https://qso1.net/download" target="_blank" rel="noopener"><span class="dl-ico">🌐</span><span><b>qso1.net/download</b><small>Resmî indirme sayfası — tüm platformlar</small></span></a>
+            <a class="dl-link" href="https://play.google.com/store/apps/details?id=com.qsoone.qso_one" target="_blank" rel="noopener"><span class="dl-ico">▶</span><span><b>Google Play (Android)</b><small>com.qsoone.qso_one</small></span></a>
+            <a class="dl-link" href="https://apps.apple.com/us/app/qso-one/id6826741189" target="_blank" rel="noopener"><span class="dl-ico">🍎</span><span><b>App Store (iPhone)</b><small>id6826741189</small></span></a>
+            <a class="dl-link" href="https://apps.microsoft.com/detail/9nrwfpgk3l3w" target="_blank" rel="noopener"><span class="dl-ico">🪟</span><span><b>Microsoft Store (Windows)</b><small>9nrwfpgk3l3w</small></span></a>
+          </div>
+          <p class="app-note">Doğrudan indirme (Windows kurulum dosyası ve Android APK) için ücretsiz QSO One hesabı ve çağrı işareti gerekiyor; mağaza sürümleri hesap istemez.</p>
+        </article>
+
+        <article class="app-card">
+          <div class="app-head">
+            <span class="app-ico">📻</span>
+            <div>
+              <h3>DroidStar</h3>
+              <p>Açık kaynak DMR istemcisi. DMR, D-STAR, YSF, M17, NXDN ve P25 modlarını destekler; BrandMeister gibi ağlara DMR ID ile bağlanır.</p>
+            </div>
+          </div>
+          <ul class="ticks">
+            <li>Android ve iOS (iPhone/iPad) sürümleri var</li>
+            <li>Kullanmak için RadioID.net'ten DMR ID almak gerekir</li>
+            <li>Topluluk tarafından geliştirilen özelleştirilmiş sürümler de mevcut</li>
+          </ul>
+          <div class="dl-list">
+            <a class="dl-link" href="https://github.com/rohithzmoi/Droidstar-DMR" target="_blank" rel="noopener"><span class="dl-ico">🐙</span><span><b>GitHub — Droidstar-DMR</b><small>Özelleştirilmiş sürümün kaynak kodu ve açıklaması</small></span></a>
+            <a class="dl-link" href="https://github.com/rohithzmoi/Droidstar-DMR/releases" target="_blank" rel="noopener"><span class="dl-ico">⬇</span><span><b>GitHub Releases — indirilebilir sürümler</b><small>Android APK ve iOS TestFlight bağlantıları</small></span></a>
+            <a class="dl-link" href="https://www.reddit.com/r/amateurradio/comments/1f69pat/new_customized_droidstar_app_for_ios_and_android/" target="_blank" rel="noopener"><span class="dl-ico">💬</span><span><b>Tanıtım yazısı (Reddit)</b><small>Özellikler ve değişiklikler</small></span></a>
+          </div>
+          <p class="app-note">DroidStar'ın mağazalarda resmî bir sürümü yok; uygulamayı yalnızca güvendiğin kaynaklardan (GitHub deposu, topluluk duyuruları) indir. APK kurmadan önce kaynağı doğrula.</p>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top:22px">
+        <b>İlk kurulum:</b> Her iki uygulama için de <b>RadioID.net</b>'ten alınan DMR ID gerekir. Uygulamada çağrı işareti + DMR ID gir, BrandMeister için sunucu olarak <span class="mono">BM Türkiye</span> veya varsayılan BrandMeister sunucusunu seç, ardından <span class="mono">TG 91</span> (Worldwide) veya <span class="mono">TG 286</span> ile ilk çağrını yap.
+      </div>
+    </div>
+  </section>
+
+  <!-- SATIN ALMA -->
+  <section id="satin-alma">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Satın alma rehberi</h2>
+        <p>Telsizi nereden alacaksın, nelere dikkat edeceksin? İkinci el alırken dolandırılma riskini azaltmanın yolları.</p>
+      </div>
+
+      <div class="buy-grid">
+        <div class="buy-card">
+          <h3>Nelere dikkat etmeli?</h3>
+          <ul class="ticks">
+            <li><b>Lisans durumu:</b> Türkiye'de amatör bandı kullanmak için Amatör Telsizcilik Belgesi (ehliyet) ve çağrı işareti gerekir.</li>
+            <li><b>Bant aralığı:</b> Cihazın 144–146 MHz ve 430–440 MHz bantlarını kapsadığını doğrula.</li>
+            <li><b>Mod desteği:</b> Sadece FM mi, yoksa DMR/C4FM/D-STAR da var mı?</li>
+            <li><b>Programlama:</b> CHIRP veya üreticinin yazılımıyla programlanabiliyor mu, kablo dahil mi?</li>
+            <li><b>Çıkış gücü:</b> El telsizlerinde genelde 5 W; araç/masa cihazlarında 25–50 W.</li>
+            <li><b>Batarya:</b> Li-ion mu, yedek batarya bulunabiliyor mu?</li>
+            <li><b>IP sınıfı:</b> Suya/toza dayanım (IP54, IP67) saha kullanımı için önemli.</li>
+          </ul>
+        </div>
+
+        <div class="buy-card">
+          <h3>Nereden alınır?</h3>
+          <ul class="ticks">
+            <li><b>Yetkili bayiler:</b> Garanti ve servis için en güvenlisi.</li>
+            <li><b>Büyük pazaryerleri:</b> Satıcı puanına ve iade koşuluna bak.</li>
+            <li><b>Yurt dışı:</b> Gümrük vergisi + KDV eklenir; garanti Türkiye'de geçerli olmayabilir.</li>
+            <li><b>İkinci el:</b> Kulüp içi satışlar ve tanıdık amatörler en güvenlisi.</li>
+            <li><b>Fiyat takibi:</b> Aynı modeli birkaç satıcıda karşılaştır, "çok ucuz" teklife şüpheyle bak.</li>
+          </ul>
+          <p class="buy-note">Fiyat vermiyoruz: model ve fiyatlar sürekli değişiyor. Satın almadan önce güncel fiyatı kendin karşılaştır.</p>
+        </div>
+
+        <div class="buy-card">
+          <h3>İkinci el kontrol listesi</h3>
+          <ul class="ticks">
+            <li>Seri numarası ve kutu/fatura uyuyor mu?</li>
+            <li>Batarya şişmiş mi, şarj tutuyor mu?</li>
+            <li>Anten soketi (SMA) gevşek veya oynak mı?</li>
+            <li>Ekran, tuş takımı ve PTT sağlam mı?</li>
+            <li>Alış/gönderim testi yapıldı mı (simplex'te karşılıklı)?</li>
+            <li>Programlama kablo ile bağlanıp okunabiliyor mu?</li>
+            <li>Firmware sürümü ve menü dili kontrol edildi mi?</li>
+            <li>Su teması/çizik/darbe izi var mı?</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title" style="margin-top:34px">Model karşılaştırma</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Tür</th><th>Bant</th><th>Mod</th><th>Kimin için?</th></tr></thead>
+          <tbody>
+            <tr><td class="band">Baofeng UV-5R</td><td>El telsizi</td><td>2m / 70cm</td><td>FM</td><td>Yeni başlayan, en düşük bütçe</td></tr>
+            <tr><td class="band">Baofeng DM-1701</td><td>El telsizi</td><td>2m / 70cm</td><td>DMR + FM</td><td>DMR'ye ucuza girmek isteyen</td></tr>
+            <tr><td class="band">TYT MD-UV380</td><td>El telsizi</td><td>2m / 70cm</td><td>DMR + FM</td><td>Sağlam DMR el telsizi arayan</td></tr>
+            <tr><td class="band">AnyTone AT-D878UV</td><td>El telsizi</td><td>2m / 70cm</td><td>DMR + FM + APRS</td><td>APRS ve GPS isteyen</td></tr>
+            <tr><td class="band">Yaesu FT-5D</td><td>El telsizi</td><td>2m / 70cm</td><td>C4FM + FM + APRS</td><td>System Fusion kullanacak</td></tr>
+            <tr><td class="band">Icom ID-52</td><td>El telsizi</td><td>2m / 70cm</td><td>D-STAR + FM</td><td>D-STAR kullanacak</td></tr>
+            <tr><td class="band">Yaesu FT-891</td><td>Masa/mobil</td><td>HF / 6m</td><td>SSB/CW/FM</td><td>HF ve DX'e başlayacak</td></tr>
+            <tr><td class="band">Icom IC-7300</td><td>Masa</td><td>HF / 6m</td><td>SSB/CW/FM + SDR</td><td>HF'te kalıcı istasyon</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Bu tablo yönlendirme amaçlıdır, fiyat içermez. Modellerin özellikleri üretici sayfasından teyit edilmelidir.</p>
+
+      <h3 class="sub-title" style="margin-top:34px">Aksesuar listesi</h3>
+      <div class="cards">
+        <article class="card"><div class="ico">📡</div><h3>Anten</h3><p>Stok anten yerine daha kazançlı bir el anteni (ör. Nagoya NA-771 sınıfı) menzili belirgin artırır.</p></article>
+        <article class="card"><div class="ico">🔌</div><h3>Programlama kablosu</h3><p>USB–seri kablo ve CHIRP olmadan kanal yazmak işkencedir. Kablonun orijinal FTDI/CH340 yongalı olmasına dikkat et.</p></article>
+        <article class="card"><div class="ico">🔋</div><h3>Güç</h3><p>Yedek batarya, araç şarj adaptörü ve saha için powerbank. Uzun çalışmalarda batarya en çok tükenen şey.</p></article>
+        <article class="card"><div class="ico">🎧</div><h3>Kulaklık / mikrofon</h3><p>Gürültülü ortamda ve sessiz dinlemede kulaklık-boom mikrofon seti işini kolaylaştırır.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DMR ID ALMA -->
+  <section id="dmrid">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>DMR ID nasıl alınır?</h2>
+        <p>DMR'de görüşmenin ilk şartı: RadioID.net'ten alınan kişisel DMR ID. Adım adım, ücretsiz.</p>
+      </div>
+
+      <div class="dmr-layout">
+        <div class="dmr-steps">
+          <div class="fw-step"><span class="fw-num">1</span><div><b>Önce amatör lisansın olmalı</b><span>DMR ID, çağrı işaretine bağlıdır. Çağrı işaretin yoksa başvuru reddedilir — önce ehliyet ve çağrı işareti alınır.</span></div></div>
+          <div class="fw-step"><span class="fw-num">2</span><div><b>radioid.net'te hesap aç</b><span><a class="link" href="https://radioid.net/" target="_blank" rel="noopener">radioid.net ↗</a> → Register. E-posta adresini doğrula.</span></div></div>
+          <div class="fw-step"><span class="fw-num">3</span><div><b>Başvuru formunu doldur</b><span>Ad soyad, çağrı işareti, ülke (Turkey), şehir. Çağrı işaretini büyük harflerle, boşluksuz yaz.</span></div></div>
+          <div class="fw-step"><span class="fw-num">4</span><div><b>Onayı bekle</b><span>Başvurular gönüllü bölge yöneticileri (regional admin) tarafından onaylanır. Süre birkaç gün ile birkaç hafta arasında değişebilir.</span></div></div>
+          <div class="fw-step"><span class="fw-num">5</span><div><b>ID'ni not al</b><span>Onaydan sonra ID'ni RadioID.net profilinde ve çağrı işareti sorgu sayfasında görürsün. Türkiye ID'leri <span class="mono">286</span> ile başlar (ör. 286xxxxx).</span></div></div>
+          <div class="fw-step"><span class="fw-num">6</span><div><b>Telsize / uygulamaya gir</b><span>Codeplug'a ya da DroidStar / QSO One ayarlarına çağrı işareti + DMR ID'ni yaz. Yanlış ID ile ağ seni tanımaz.</span></div></div>
+          <div class="fw-step"><span class="fw-num">7</span><div><b>BrandMeister hesabı</b><span>DMR ID ile <a class="link" href="https://brandmeister.network/" target="_blank" rel="noopener">brandmeister.network ↗</a>'e gir; hotspot/röle kaydı ve statik talkgroup ayarlarını yap.</span></div></div>
+        </div>
+
+        <aside class="dmr-side">
+          <div class="dmr-card">
+            <h3>Gerekli bilgiler</h3>
+            <ul class="kv">
+              <li><b>Çağrı işareti</b><span>TA2IW gibi, lisanslı</span></li>
+              <li><b>Ad soyad</b><span>Lisanstaki ile aynı</span></li>
+              <li><b>Ülke</b><span>Turkey</span></li>
+              <li><b>Şehir</b><span>İl / ilçe</span></li>
+              <li><b>E-posta</b><span>Doğrulanabilir adres</span></li>
+            </ul>
+          </div>
+
+          <div class="dmr-card">
+            <h3>Sık takılan noktalar</h3>
+            <ul class="ticks">
+              <li>ID ücretsizdir; para isteyen siteler resmî değildir.</li>
+              <li>Bir çağrı işaretine tek kişisel ID verilir.</li>
+              <li>Çağrı işareti değişirse ID de güncellenir.</li>
+              <li>Klüp/röle ID'leri kişisel ID'den farklıdır (genelde 286 ile başlayan ayrı numaralar).</li>
+              <li>ID'nin ağa yansıması birkaç saat sürebilir; "ID yok" uyarısı alırsan bekle.</li>
+            </ul>
+          </div>
+
+          <div class="dmr-card">
+            <h3>Faydalı bağlantılar</h3>
+            <div class="dl-list">
+              <a class="dl-link" href="https://radioid.net/" target="_blank" rel="noopener"><span class="dl-ico">🆔</span><span><b>RadioID.net</b><small>Başvuru ve çağrı işareti sorgulama</small></span></a>
+              <a class="dl-link" href="https://brandmeister.network/" target="_blank" rel="noopener"><span class="dl-ico">🌐</span><span><b>BrandMeister</b><small>Hesap, hotspot, statik TG</small></span></a>
+              <a class="dl-link" href="https://www.radioid.net/static/user.csv" target="_blank" rel="noopener"><span class="dl-ico">📄</span><span><b>user.csv — kullanıcı listesi</b><small>Tüm DMR veritabanı (codeplug için)</small></span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="callout">
+        <b>Özet:</b> Lisans → RadioID.net hesabı → başvuru → onay → ID'yi codeplug'a gir → BrandMeister hesabı.
+        Başvuru sırasında çağrı işaretini yanlış yazmak en sık yapılan hata; onaylanmazsa tekrar başvurman gerekir.
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMLAMA -->
+  <section id="programlama">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Telsiz programlama: analog &amp; dijital</h2>
+        <p>Analogtaki iş kanal + ton; dijitalde renk kodu, zaman dilimi ve talkgroup. İkisinin adım adım farkı ve hazır kütük listeleri.</p>
+      </div>
+
+      <div class="prog-tabs">
+        <button class="prog-tab active" data-tab="analog" type="button">Analog (FM)</button>
+        <button class="prog-tab" data-tab="dijital" type="button">Dijital (DMR)</button>
+      </div>
+
+      <div class="prog-panel" id="prog-analog">
+        <div class="prog-cols">
+          <div class="prog-main">
+            <div class="fw-steps">
+              <div class="fw-step"><span class="fw-num">1</span><div><b>Yazılımı kur</b><span>Baofeng, TYT, Retevis gibi modellerde <b>CHIRP</b>; Yaesu'da ADMS, Icom'da CS- serisi. CHIRP ücretsiz ve açık kaynaktır.</span></div></div>
+              <div class="fw-step"><span class="fw-num">2</span><div><b>Kabloyu tanıt</b><span>USB–seri kablo takılınca COM portu oluşur. CHIRP'te doğru portu seç; port görünmüyorsa sürücüyü (CH340/FTDI) kur.</span></div></div>
+              <div class="fw-step"><span class="fw-num">3</span><div><b>Cihazdan oku</b><span>"Download from radio" ile mevcut kanalları oku. İlk iş: yedeğini al (<span class="mono">.img</span> olarak kaydet).</span></div></div>
+              <div class="fw-step"><span class="fw-num">4</span><div><b>Röleyi gir</b><span>Frekans (rölenin çıkışı), ofset (+/− 0.6 veya 7.6 MHz), CTCSS tonu, kanal adı. Ofseti bilmiyorsan <a class="link" href="#araclar">frekans hesaplayıcıyı</a> kullan.</span></div></div>
+              <div class="fw-step"><span class="fw-num">5</span><div><b>Simplex kanalları ekle</b><span>145.500 ve 433.500 çağrı frekanslarını, varsa PMR/marine kanallarını ayrı kanal olarak yaz.</span></div></div>
+              <div class="fw-step"><span class="fw-num">6</span><div><b>Geri yaz ve test et</b><span>"Upload to radio" → cihazı yeniden başlat → röleyi açıp kısa bir çağrı yap. Ses yoksa ton/ofset yanlıştır.</span></div></div>
+            </div>
+          </div>
+
+          <aside class="prog-side">
+            <div class="prog-card">
+              <h3>Analog kanalda ne var?</h3>
+              <ul class="kv">
+                <li><b>Frekans</b><span>Rölenin çıkışı (dinlediğin)</span></li>
+                <li><b>Ofset</b><span>±0.6 / ±7.6 MHz</span></li>
+                <li><b>CTCSS / DCS</b><span>Röle erişim tonu (ör. 88.5 Hz)</span></li>
+                <li><b>Güç</b><span>Low / High</span></li>
+                <li><b>Genişlik</b><span>12.5 kHz (NFM) amatörde yaygın</span></li>
+              </ul>
+            </div>
+            <div class="prog-card">
+              <h3>İpuçları</h3>
+              <ul class="ticks">
+                <li>Yedek almadan yazma — hatalı yazma kanalları siler.</li>
+                <li>Kanal adlarını 6–8 karakterle sınırla, ekranda kesilmesin.</li>
+                <li>Röle listesini kanal 1–10'a, simplex'i sona koy.</li>
+                <li>Yazma sırasında kabloyu çekme.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="prog-panel" id="prog-dijital" hidden>
+        <div class="prog-cols">
+          <div class="prog-main">
+            <div class="fw-steps">
+              <div class="fw-step"><span class="fw-num">1</span><div><b>DMR ID al</b><span>RadioID.net başvurusu şart. Ayrıntılı adımlar: <a class="link" href="#dmrid">DMR ID nasıl alınır?</a></span></div></div>
+              <div class="fw-step"><span class="fw-num">2</span><div><b>CPS'i kur</b><span>AnyTone CPS, TYT CPS, MOTOTRBO CPS veya Baofeng'in kendi yazılımı. CHIRP DMR'yi desteklemez.</span></div></div>
+              <div class="fw-step"><span class="fw-num">3</span><div><b>Kişiler (Contacts)</b><span>Talkgroup'ları grup çağrısı olarak ekle (TG 286, 28690, 91…), özel çağrı için kişisel DMR ID'ler.</span></div></div>
+              <div class="fw-step"><span class="fw-num">4</span><div><b>Rx Group List</b><span>Bir kanalda dinlenecek talkgroup'ları liste hâline getir. Telsiz bu listedeki grupları duyar.</span></div></div>
+              <div class="fw-step"><span class="fw-num">5</span><div><b>Kanal (Channel)</b><span>Frekans + <b>Color Code</b> (0–15) + <b>Time Slot</b> (TS1/TS2) + talkgroup + temas (Admit). Rölenin renk kodu ve zaman dilimi mutlaka uyuşmalı.</span></div></div>
+              <div class="fw-step"><span class="fw-num">6</span><div><b>Bölge (Zone)</b><span>Kanalları klasörle: "TR Röleler", "Hotspot", "Simplex" gibi.</span></div></div>
+              <div class="fw-step"><span class="fw-num">7</span><div><b>Rehber listesi</b><span>Arayanın çağrı işaretini görmek için kullanıcı listesini yükle — aşağıdaki hazır listeler.</span></div></div>
+              <div class="fw-step"><span class="fw-num">8</span><div><b>Yaz ve test et</b><span>TG 91 veya TG 286'da kısa bir çağrı yap; ekranda çağrı işaretin görünmüyorsa DMR ID yanlış.</span></div></div>
+            </div>
+          </div>
+
+          <aside class="prog-side">
+            <div class="prog-card">
+              <h3>Dijital kanalda ne var?</h3>
+              <ul class="kv">
+                <li><b>Frekans</b><span>Röle çıkışı</span></li>
+                <li><b>Color Code</b><span>0–15 (CTCSS'in dijitali)</span></li>
+                <li><b>Time Slot</b><span>TS1 / TS2</span></li>
+                <li><b>Talkgroup</b><span>TG 286, 28690, 91…</span></li>
+                <li><b>Contact</b><span>Grup çağrısı / özel çağrı</span></li>
+                <li><b>Admit</b><span>Always / Channel Free</span></li>
+              </ul>
+            </div>
+            <div class="prog-card">
+              <h3>Renk kodu &amp; zaman dilimi</h3>
+              <p class="prog-text">Renk kodu yanlışsa röle seni hiç duymaz. Zaman dilimi yanlışsa konuşman başka bir görüşmeyle çakışır. Rölenin bilgilerini dmrturkiye.com'daki röle listesinden al.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <h3 class="sub-title" style="margin-top:38px">Hazır kütük (codeplug) ve rehber listeleri</h3>
+      <p class="note">
+        Hazır liste indirirken kaynağın güncelliğine ve doğruluğuna dikkat et: dosya sana değil, hazırlayana aittir.
+        Yüklemeden önce kendi cihazının yedeğini al ve içeriği gözden geçir.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Liste</th><th>Ne içerir?</th><th>Format</th><th>Kaynak</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="band">ARC Türk DMR Rehberi</td>
+              <td>Türkiye + Kıbrıs amatörlerinin DMR ID, çağrı işareti, ad ve şehir bilgisi (8.700+ kayıt)</td>
+              <td>Anytone · TYT (GPS'li / GPS'siz) CSV</td>
+              <td><a class="link" href="https://dmr.radio.org.tr" target="_blank" rel="noopener">dmr.radio.org.tr ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">RadioID.net user.csv</td>
+              <td>Dünya geneli DMR kullanıcı veritabanı</td>
+              <td>CSV</td>
+              <td><a class="link" href="https://www.radioid.net/static/user.csv" target="_blank" rel="noopener">radioid.net/static/user.csv ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">DMR Türkiye — konuşma grupları</td>
+              <td>TG numaraları ve adları (286, il grupları, özel gruplar)</td>
+              <td>Web tablo</td>
+              <td><a class="link" href="https://www.dmrturkiye.com/konusma-gruplari/" target="_blank" rel="noopener">dmrturkiye.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">DMR Türkiye — röleler</td>
+              <td>Aktif DMR röleleri: frekans, renk kodu, zaman dilimi</td>
+              <td>Web tablo</td>
+              <td><a class="link" href="https://www.dmrturkiye.com/dmr-roleler/" target="_blank" rel="noopener">dmrturkiye.com/dmr-roleler ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">Pi-Star BrandMeister TG listesi</td>
+              <td>Tüm BrandMeister talkgroup'ları</td>
+              <td>Web tablo</td>
+              <td><a class="link" href="https://www.pistar.uk/dmr_bm_talkgroups.php" target="_blank" rel="noopener">pistar.uk ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">CHIRP</td>
+              <td>Analog telsizler için ücretsiz programlama yazılımı + model desteği</td>
+              <td>Windows · macOS · Linux</td>
+              <td><a class="link" href="https://chirp.danplanet.com/" target="_blank" rel="noopener">chirp.danplanet.com ↗</a></td>
+            </tr>
+            <tr>
+              <td class="band">TA2IW codeplug üretici</td>
+              <td>Kendi rölelerinden basit CSV üret (simplex + APRS + DMR simplex dahil)</td>
+              <td>CSV</td>
+              <td><a class="link" href="#codeplug">Sitedeki araç ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <b>Dosya türleri:</b> Analog telsizlerde CHIRP <span class="mono">.img</span> dosyası, DMR'de CPS'in kendi <span class="mono">.rdt</span> / <span class="mono">.codeplug</span> dosyası kullanılır.
+        Hazır CSV'ler yalnızca <b>rehber/kişi listesi</b> içindir — kanalları kendin oluşturman gerekir. Başkasının codeplug dosyasını doğrudan yazmak model uyuşmazlığında cihazı kilitleyebilir.
+      </div>
+    </div>
+  </section>
+
+  <!-- KAYIT OL -->
+  <section id="kayit">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Kayıt ol</h2>
+        <p>Rehber topluluğuna katıl. Ad soyad ve çağrı işareti zorunlu; diğer alanlar isteğe bağlıdır.</p>
+      </div>
+
+      <div class="reg-grid">
+        <div class="form-card">
+          <form class="js-form" id="register-form" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="r-name">Ad Soyad <span class="req">*</span></label>
+                <input id="r-name" name="name" type="text" placeholder="Adınız Soyadınız" required autocomplete="name">
+                <div class="err">Lütfen adınızı ve soyadınızı yazın.</div>
+              </div>
+              <div class="field">
+                <label for="r-call">Çağrı işareti <span class="req">*</span></label>
+                <input id="r-call" name="callsign" type="text" placeholder="TA2IW" required autocapitalize="characters" spellcheck="false">
+                <div class="err">Geçerli bir çağrı işareti girin (ör. TA2IW, TB2THM).</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="r-email">E-posta <span class="hint">(isteğe bağlı)</span></label>
+                <input id="r-email" name="email" type="email" placeholder="ornek@eposta.com" autocomplete="email">
+                <div class="err">Geçerli bir e-posta adresi girin.</div>
+              </div>
+              <div class="field">
+                <label for="r-city">Şehir <span class="hint">(isteğe bağlı)</span></label>
+                <input id="r-city" name="city" type="text" placeholder="Yalova">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="r-band">İlgilendiğin alan <span class="hint">(isteğe bağlı)</span></label>
+              <select id="r-band" name="band">
+                <option>Analog FM / röleler</option>
+                <option>DMR / BrandMeister</option>
+                <option>C4FM (Yaesu)</option>
+                <option>D-STAR (Icom)</option>
+                <option>HF / DX</option>
+                <option>APRS / dijital modlar</option>
+                <option>Anten ve cihaz yapımı</option>
+                <option>Henüz başlıyorum</option>
+              </select>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>Kişisel verilerimin topluluk iletişimi amacıyla işlenmesine onay veriyorum. <span class="req">*</span></span>
+            </label>
+            <div class="field consent-err" style="margin-top:-8px">
+              <div class="err">Devam etmek için onay vermelisiniz.</div>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%">Kayıt Ol</button>
+            <div class="form-msg">Kaydınız alındı, hoş geldiniz! Çağrı işaretinizle topluluk listesine eklendiniz. 73!</div>
+          </form>
+        </div>
+
+        <aside class="reg-side">
+          <div class="reg-card">
+            <h3>Kayıt olunca ne oluyor?</h3>
+            <ul class="ticks">
+              <li>Çağrı işaretinle topluluk listesinde görünürsün.</li>
+              <li>Röle, DMR ve etkinlik duyurularını alırsın.</li>
+              <li>Kendi codeplug ve anten notlarını paylaşabilirsin.</li>
+            </ul>
+          </div>
+          <div class="reg-card">
+            <h3>Çağrı işareti nedir?</h3>
+            <p>Lisans aldıktan sonra yetkili kurumun tahsis ettiği, ülke ön ekiyle başlayan benzersiz kimliktir. Türkiye'de <span class="mono">TA</span>, <span class="mono">TB</span>, <span class="mono">TC</span> ve <span class="mono">YM</span> ön ekleri kullanılır.</p>
+          </div>
+          <div class="reg-card reg-note">
+            <p>Bu form demo moddadır: kayıt tarayıcıda tutulmaz, sunucuya gönderilmez. Gerçek kayıt için bir form servisi veya veritabanı bağlanmalıdır.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section id="iletisim" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Topluluğa katıl</h2>
+        <p>Kulüp, etkinlik veya rehberle ilgili sorun mu var? Formu doldur, birlikte ilgilenelim.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="info-list">
+          <div class="info-item">
+            <div class="ico">📻</div>
+            <div><b>Röle / Simplex</b><span>145.500 MHz · 433.500 MHz</span></div>
+          </div>
+          <div class="info-item">
+            <div class="ico">✉️</div>
+            <div><b>E-posta</b><span><a href="mailto:info@ornek.com">[info@ornek.com]</a></span></div>
+          </div>
+          <div class="info-item">
+            <div class="ico">📍</div>
+            <div><b>Kulüp adresi</b><span>[Mahalle, Cadde No, İlçe / İl]</span></div>
+          </div>
+          <div class="info-item">
+            <div class="ico">🗓️</div>
+            <div><b>Buluşma</b><span>Her ayın ilk cumartesi, 14:00</span></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form class="js-form" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="c-name">Ad Soyad</label>
+                <input id="c-name" name="name" type="text" placeholder="Adınız Soyadınız" required>
+                <div class="err">Lütfen adınızı yazın.</div>
+              </div>
+              <div class="field">
+                <label for="c-call">Çağrı işareti <span class="hint">(varsa)</span></label>
+                <input id="c-call" name="callsign" type="text" placeholder="TA1ABC">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="c-email">E-posta</label>
+                <input id="c-email" name="email" type="email" placeholder="ornek@eposta.com" required>
+                <div class="err">Geçerli bir e-posta adresi girin.</div>
+              </div>
+              <div class="field">
+                <label for="c-topic">Konu</label>
+                <select id="c-topic" name="topic">
+                  <option>Hobiye başlamak istiyorum</option>
+                  <option>Ehliyet / sınav hakkında</option>
+                  <option>Kulübe üye olmak istiyorum</option>
+                  <option>Etkinlik / saha günü</option>
+                  <option>Diğer</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-msg">Mesajınız</label>
+              <textarea id="c-msg" name="message" placeholder="Merak ettiğinizi kısaca yazın..." required></textarea>
+              <div class="err">Lütfen mesajınızı yazın.</div>
+            </div>
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>Kişisel verilerimin iletişim amacıyla işlenmesine onay veriyorum.</span>
+            </label>
+            <div class="field consent-err" style="margin-top:-8px">
+              <div class="err">Devam etmek için onay vermelisiniz.</div>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%">Mesajı Gönder</button>
+            <div class="form-msg">Teşekkürler! Mesajınız alındı, en kısa sürede dönüş yapacağız. 73!</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal">
+      <strong style="color:#fff">Yasal not:</strong> Amatör telsizcilik, ülkeden ülkeye değişen lisanslama ve frekans
+      kullanım kurallarına tabidir. Bu sitedeki bilgiler tanıtım ve eğitim amaçlıdır; yayın yapmadan önce
+      kendi ülkenin yetkili haberleşme kurumunun güncel mevzuatını kontrol et. Ehliyetsiz yayın yapmak yasal
+      yaptırımlara yol açabilir.
+    </div>
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">📻</span> TA2IW</a>
+        <p style="color:#9db1c6;margin:14px 0 0;max-width:34ch">
+          TA2IW · Amatör telsizciliği herkes için anlaşılır kılan ücretsiz, bağımsız bir rehber.
+        </p>
+      </div>
+      <div>
+        <h4>Menü</h4>
+        <ul>
+          <li><a href="#nedir">Nedir?</a></li>
+          <li><a href="#baslangic">Nasıl Başlanır</a></li>
+          <li><a href="#bantlar">Bantlar</a></li>
+          <li><a href="#qkod">Q Kodları</a></li>
+          <li><a href="#roleler">Röleler &amp; DMR</a></li>
+          <li><a href="#marin">Marine &amp; PMR</a></li>
+          <li><a href="#anten">Anten Şemaları</a></li>
+          <li><a href="#markalar">Telsiz Markaları</a></li>
+          <li><a href="#videolar">Videolar</a></li>
+          <li><a href="#telegram">Telegram Grupları</a></li>
+          <li><a href="#kayit">Kayıt Ol</a></li>
+          <li><a href="#sss">S.S.S.</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <ul>
+          <li><a href="mailto:info@ornek.com">[info@ornek.com]</a></li>
+          <li>[Kulüp adı / şehir]</li>
+          <li>145.500 MHz · 433.500 MHz</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> TA2IW. Tüm hakları saklıdır.</span>
+      <span>TA2IW · Amatör telsizcilik rehberi · Röle ve frekans bilgileri değişebilir, yayın öncesi doğrulayın.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  /* ================= TA2IW — site araçları ================= */
+
+  // ---- Tema ----
+  (function () {
+    var KEY = 'ta2iw-theme';
+    var btn = document.getElementById('theme-toggle');
+    function apply(t) {
+      document.body.classList.toggle('light', t === 'light');
+      if (btn) btn.textContent = t === 'light' ? '☾' : '☀';
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    apply(saved || 'dark');
+    if (btn) btn.addEventListener('click', function () {
+      var next = document.body.classList.contains('light') ? 'dark' : 'light';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+
+  // ---- Mobil menü ----
+  (function () {
+    var b = document.getElementById('menu-toggle');
+    var m = document.getElementById('mobile-menu');
+    if (!b || !m) return;
+    b.addEventListener('click', function () { m.classList.toggle('open'); });
+    m.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') m.classList.remove('open');
+    });
+  })();
+
+  // ---- Sitede arama ----
+  (function () {
+    var toggle = document.getElementById('search-toggle');
+    var bar = document.getElementById('search-bar');
+    var input = document.getElementById('site-search');
+    var out = document.getElementById('search-results');
+    if (!toggle || !bar || !input || !out) return;
+
+    var index = [];
+    document.querySelectorAll('main section[id]').forEach(function (sec) {
+      var h = sec.querySelector('h2, h1');
+      var title = h ? h.textContent.trim() : sec.id;
+      var body = sec.textContent.replace(/\s+/g, ' ').trim();
+      index.push({ id: sec.id, title: title, body: body });
+    });
+
+    toggle.addEventListener('click', function () {
+      bar.classList.toggle('open');
+      if (bar.classList.contains('open')) input.focus();
+    });
+
+    function run() {
+      var q = input.value.trim().toLowerCase();
+      out.innerHTML = '';
+      if (q.length < 2) return;
+      var hits = 0;
+      index.forEach(function (item) {
+        var pos = item.body.toLowerCase().indexOf(q);
+        if (pos === -1) return;
+        hits++;
+        if (hits > 12) return;
+        var start = Math.max(0, pos - 45);
+        var snippet = item.body.substr(start, 130);
+        var a = document.createElement('a');
+        a.className = 'sr-item';
+        a.href = '#' + item.id;
+        a.innerHTML = '<b>' + item.title + '</b><span>' +
+          (start > 0 ? '…' : '') + snippet.replace(/</g, '&lt;') + '…</span>';
+        a.addEventListener('click', function () { bar.classList.remove('open'); });
+        out.appendChild(a);
+      });
+      if (!hits) {
+        var d = document.createElement('div');
+        d.className = 'sr-empty';
+        d.textContent = 'Sonuç bulunamadı.';
+        out.appendChild(d);
+      }
+    }
+    input.addEventListener('input', run);
+  })();
+
+  // ---- Frekans & ofset ----
+  (function () {
+    var tx = document.getElementById('fo-tx');
+    var off = document.getElementById('fo-offset');
+    if (!tx || !off) return;
+    function fmt(n) { return n.toFixed(4) + ' MHz'; }
+    function bandOf(f) {
+      if (f >= 144 && f <= 148) return '2m · VHF';
+      if (f >= 430 && f <= 440) return '70cm · UHF';
+      if (f >= 28 && f <= 29.7) return '10m · HF';
+      if (f >= 50 && f <= 54) return '6m · VHF';
+      return '—';
+    }
+    function calc() {
+      var t = parseFloat(tx.value);
+      var o = parseFloat(off.value);
+      if (isNaN(t)) return;
+      document.getElementById('fo-rx').textContent = fmt(t + o);
+      document.getElementById('fo-txc').textContent = fmt(t);
+      document.getElementById('fo-band').textContent = bandOf(t);
+    }
+    tx.addEventListener('input', calc);
+    off.addEventListener('change', calc);
+    calc();
+  })();
+
+  // ---- Anten uzunluğu ----
+  (function () {
+    var f = document.getElementById('ant-f');
+    var k = document.getElementById('ant-k');
+    if (!f || !k) return;
+    function cm(m) { return (m * 100).toFixed(1) + ' cm'; }
+    function calc() {
+      var mhz = parseFloat(f.value);
+      var kf = parseFloat(k.value);
+      if (!mhz || mhz <= 0) return;
+      var lam = (300 / mhz) * kf;
+      document.getElementById('ant-l').textContent = lam.toFixed(3) + ' m';
+      document.getElementById('ant-q').textContent = cm(lam / 4);
+      document.getElementById('ant-h').textContent = cm(lam / 2);
+      document.getElementById('ant-d').textContent = cm(lam / 4) + ' × 2';
+      document.getElementById('ant-y').textContent =
+        cm(lam * 0.51) + ' / ' + cm(lam * 0.47) + ' / ' + cm(lam * 0.44);
+    }
+    f.addEventListener('input', calc);
+    k.addEventListener('change', calc);
+    calc();
+  })();
+
+  // ---- NATO fonetik ----
+  (function () {
+    var input = document.getElementById('nat-in');
+    var out = document.getElementById('nat-out');
+    if (!input || !out) { console.warn('NATO: elemanlar yok'); return; }
+    var A = {A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu',
+      '0':'Zero','1':'One','2':'Two','3':'Three','4':'Four','5':'Five','6':'Six','7':'Seven','8':'Eight','9':'Nine','/':'Slash','.':'Stop'};
+    function run() {
+      var v = (input.value || '').toUpperCase();
+      var parts = [];
+      for (var i = 0; i < v.length; i++) {
+        var c = v[i];
+        if (c === ' ') { parts.push('|'); continue; }
+        if (A[c]) parts.push(A[c]);
+      }
+      out.textContent = parts.length ? parts.join(' · ').replace(/ · \| · /g, ' / ') : '—';
+    }
+    ['input', 'keyup', 'change'].forEach(function (ev) { input.addEventListener(ev, run); });
+    run();
+  })();
+
+  // ---- Q kodu arama ----
+  (function () {
+    var input = document.getElementById('q-search');
+    var out = document.getElementById('q-out');
+    if (!input || !out) return;
+    var Q = [
+      ['QTH','Konumun neresi?'],['QRZ','Beni kim çağırdı?'],['QSY','Frekans değiştir'],
+      ['QSL','Alındı / onaylıyorum'],['QRM','İnsan kaynaklı parazit'],['QRN','Atmosferik parazit'],
+      ['QRP','Düşük güçle çalışma'],['QRO','Gücü artır'],['QRT','Yayını kesiyorum'],
+      ['QRV','Hazırım / dinliyorum'],['QSB','Sinyaliniz soluyor'],['QSO','Görüşme'],
+      ['QSP','Aktarır mısın?'],['QRS','Daha yavaş gönder'],['QRQ','Daha hızlı gönder'],
+      ['QTR','Doğru saat kaç?'],['QRL','Meşgul müsün?'],['QTC','Mesajın var'],
+      ['QRX','Bekle, sonra çağıracağım'],['QSK','Araya girebilir miyim?'],
+      ['73','Saygılar / en iyi dilekler'],['88','Sevgi ve öpücükler'],['CQ','Genel çağrı'],['OM','Erkek amatör'],['YL','Kadın amatör'],['XYL','Eş (kadın)'],['DE','...den (gönderen)'],['K','Dinliyorum, devam'],['R','Alındı']
+    ];
+    function run() {
+      var q = (input.value || '').toUpperCase().trim();
+      var list = q ? Q.filter(function (r) { return r[0].indexOf(q) !== -1 || r[1].toUpperCase().indexOf(q) !== -1; }) : Q;
+      out.innerHTML = '';
+      if (!list.length) { out.innerHTML = '<div class="gl-empty">Bulunamadı.</div>'; return; }
+      list.slice(0, 30).forEach(function (r) {
+        var d = document.createElement('div');
+        d.innerHTML = '<b>' + r[0] + '</b> <span>' + r[1] + '</span>';
+        d.style.cssText = 'display:flex;gap:10px;font-size:13.5px;border-bottom:1px dashed var(--line);padding-bottom:6px';
+        d.querySelector('b').style.cssText = 'font-family:var(--mono);color:#7fbcf5;min-width:52px';
+        d.querySelector('span').style.color = 'var(--muted)';
+        out.appendChild(d);
+      });
+    }
+    input.addEventListener('input', run);
+    run();
+  })();
+
+  // ---- Mors çevirici ----
+  var MORSE = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+    '0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.',
+    '.':'.-.-.-',',':'--..--','?':'..--..','/':'-..-.','=':'-...-','+':'.-.-.','-':'-....-','@':'.--.-.',':':'---...','(':'-.--.',')':'-.--.-','\'':'.----.','"':'.-..-.'};
+  var MORSE_REV = (function () { var o = {}; for (var k in MORSE) o[MORSE[k]] = k; return o; })();
+
+  (function () {
+    var t = document.getElementById('morse-in');
+    var o = document.getElementById('morse-out');
+    if (!t || !o) return;
+    function run() {
+      var v = (t.value || '').toUpperCase();
+      var words = v.split(/\s+/).map(function (w) {
+        var letters = [];
+        for (var i = 0; i < w.length; i++) if (MORSE[w[i]]) letters.push(MORSE[w[i]]);
+        return letters.join(' ');
+      }).filter(Boolean);
+      o.textContent = words.length ? words.join('   /   ') : '—';
+    }
+    t.addEventListener('input', run);
+    run();
+  })();
+
+  (function () {
+    var t = document.getElementById('morse-rev');
+    var o = document.getElementById('morse-rev-out');
+    if (!t || !o) return;
+    function run() {
+      var v = (t.value || '').trim();
+      if (!v) { o.textContent = '—'; return; }
+      var res = v.split(/\s{2,}|\s*\/\s*/).map(function (w) {
+        return w.trim().split(/\s+/).map(function (code) {
+          var c = code.replace(/_/g, '-');
+          return MORSE_REV[c] || '?';
+        }).join('');
+      }).join(' ');
+      o.textContent = res || '—';
+    }
+    t.addEventListener('input', run);
+    run();
+  })();
+
+  // ---- Mors tablosu ----
+  (function () {
+    var tb = document.getElementById('morse-tbody');
+    if (!tb) return;
+    var letters = Object.keys(MORSE).filter(function (k) { return /[A-Z0-9]/.test(k); });
+    var html = '';
+    for (var i = 0; i < letters.length; i += 4) {
+      html += '<tr>';
+      for (var j = 0; j < 4; j++) {
+        var k = letters[i + j];
+        html += k ? '<td>' + k + '</td><td class="m">' + MORSE[k] + '</td>' : '<td></td><td></td>';
+      }
+      html += '</tr>';
+    }
+    tb.innerHTML = html;
+  })();
+
+  // ---- Sesli mors çalar ----
+  (function () {
+    var btn = document.getElementById('morse-play');
+    if (!btn) return;
+    var stopBtn = document.getElementById('morse-stop');
+    var txt = document.getElementById('morse-play-text');
+    var wpm = document.getElementById('morse-wpm');
+    var toneEl = document.getElementById('morse-tone');
+    var preview = document.getElementById('morse-preview');
+    var ctx = null, timer = null, stopFlag = false;
+
+    function beep(at, dur, freq) {
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.frequency.value = freq;
+      osc.type = 'sine';
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(0.25, at + 0.005);
+      g.gain.setValueAtTime(0.25, at + dur - 0.005);
+      g.gain.linearRampToValueAtTime(0, at + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(at); osc.stop(at + dur + 0.01);
+    }
+
+    function play() {
+      var text = (txt.value || '').toUpperCase();
+      if (!text.trim()) return;
+      var unit = 1.2 / Math.max(5, parseInt(wpm.value, 10) || 12); // saniye
+      var freq = Math.max(300, parseInt(toneEl.value, 10) || 700);
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      stopFlag = false;
+      var t0 = ctx.currentTime + 0.08;
+      var cursor = t0;
+      var shown = [];
+      for (var i = 0; i < text.length; i++) {
+        var ch = text[i];
+        if (ch === ' ') { cursor += unit * 7; shown.push('/'); continue; }
+        var code = MORSE[ch];
+        if (!code) continue;
+        shown.push(code);
+        for (var j = 0; j < code.length; j++) {
+          var d = code[j] === '.' ? unit : unit * 3;
+          beep(cursor, d, freq);
+          cursor += d + unit;
+        }
+        cursor += unit * 2;
+      }
+      preview.textContent = shown.join(' ');
+      var total = (cursor - t0) * 1000;
+      clearTimeout(timer);
+      timer = setTimeout(function () { preview.textContent = shown.join(' ') + '  ✓'; }, total);
+    }
+
+    btn.addEventListener('click', play);
+    if (stopBtn) stopBtn.addEventListener('click', function () {
+      if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+      clearTimeout(timer);
+      preview.textContent = '';
+    });
+  })();
+
+  // ---- QSL kart ----
+  (function () {
+    var map = [['q-to','qsl-c2','TO RADIO: '],['q-date','qsl-c3',''],['q-freq','qsl-c4',''],['q-mode','qsl-c5',''],['q-rst','qsl-c6','']];
+    var ready = map.every(function (p) { return document.getElementById(p[0]); });
+    if (!ready) return;
+    function sync() {
+      map.forEach(function (p) {
+        var v = document.getElementById(p[0]).value.trim();
+        document.getElementById(p[1]).textContent = v ? p[2] + v : '—';
+      });
+    }
+    map.forEach(function (p) { document.getElementById(p[0]).addEventListener('input', sync); });
+    sync();
+  })();
+
+  // ---- Sınav testi ----
+  (function () {
+    var box = document.getElementById('quiz');
+    if (!box) return;
+    var QUESTIONS = [
+      { q: '2 metre bandının yaklaşık frekans aralığı nedir?', o: ['144–146 MHz', '430–440 MHz', '28–29.7 MHz'], a: 0 },
+      { q: 'Çağrı işaretinin ilk harfleri (ör. TA2IW) neyi gösterir?', o: ['Cihaz markası', 'Ülke ve bölge', 'Güç seviyesi'], a: 1 },
+      { q: 'QTH kodu neyi sorar?', o: ['Konum', 'Hava durumu', 'Sinyal gücü'], a: 0 },
+      { q: 'SWR değeri kaçın altındaysa anten iyi kabul edilir?', o: ['3.0', '2.0', '1.5'], a: 2 },
+      { q: 'Simplex görüşmede alış ve gönderim frekansı nasıldır?', o: ['Aynıdır', 'Ofset kadar farklıdır', 'Her zaman ±600 kHz'], a: 0 },
+      { q: 'DMR ID numarası Türkiye için hangi önekle başlar?', o: ['286', '276', '284'], a: 0 },
+      { q: 'Acil durumda kullanılan uluslararası çağrı sözcüğü hangisidir?', o: ['CQ CQ', 'MAYDAY', 'QRT'], a: 1 },
+      { q: 'Anten dalga boyu formülü hangisidir?', o: ['λ = 300 / f(MHz)', 'λ = f × 300', 'λ = 50 / f'], a: 0 },
+      { q: 'Dijital modda "talkgroup" ne demektir?', o: ['Konuşma grubu', 'Anten tipi', 'Batarya türü'], a: 0 },
+      { q: '144.800 MHz Türkiye\'de hangi amaçla yaygın kullanılır?', o: ['APRS', 'Marine kanal 16', 'PMR446'], a: 0 }
+    ];
+
+    function render() {
+      box.innerHTML = QUESTIONS.map(function (item, qi) {
+        return '<div class="quiz-q" data-i="' + qi + '"><p>' + (qi + 1) + '. ' + item.q + '</p><div class="quiz-opts">' +
+          item.o.map(function (op, oi) {
+            return '<label class="quiz-opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + op + '</span></label>';
+          }).join('') + '</div></div>';
+      }).join('');
+      document.getElementById('quiz-score').textContent = '';
+    }
+
+    document.getElementById('quiz-check').addEventListener('click', function () {
+      var score = 0;
+      box.querySelectorAll('.quiz-q').forEach(function (el) {
+        var i = +el.dataset.i;
+        var picked = el.querySelector('input:checked');
+        el.classList.remove('correct', 'wrong');
+        if (!picked) return;
+        if (+picked.value === QUESTIONS[i].a) { el.classList.add('correct'); score++; }
+        else el.classList.add('wrong');
+      });
+      document.getElementById('quiz-score').textContent = score + ' / ' + QUESTIONS.length + ' doğru';
+    });
+
+    document.getElementById('quiz-reset').addEventListener('click', render);
+    render();
+  })();
+
+  // ---- Sözlük ----
+  (function () {
+    var box = document.getElementById('glossary');
+    var input = document.getElementById('glossary-input');
+    if (!box) return;
+    var TERMS = [
+      ['AFSK','Ses frekansı kaydırmalı dijital modülasyon (APRS\'te kullanılır)'],
+      ['APRS','Otomatik konum bildirme ve paket sistemi'],
+      ['Balun','Dengesiz koaksiyel ile dengeli anten arasında dönüştürücü'],
+      ['Bant planı','Hangi frekans aralığında hangi modun kullanılacağını gösteren düzen'],
+      ['Brick','Yanlış firmware sonrası açılmayan cihaz durumu'],
+      ['CTCSS','Röle erişiminde kullanılan sürekli ton (ör. 88.5 Hz)'],
+      ['Codeplug','Telsizin kanal ve ayar dosyası'],
+      ['CQ','Genel çağrı: "herkesi çağırıyorum"'],
+      ['DCS','Dijital kodu squelch — CTCSS\'in dijital karşılığı'],
+      ['Dipol','İki koldan oluşan yarım dalga anten'],
+      ['DMR','Digital Mobile Radio — TDMA tabanlı dijital ses standardı'],
+      ['D-STAR','Icom\'un dijital ses ve veri sistemi'],
+      ['DX','Uzak mesafe görüşme'],
+      ['Field Day','Saha kurulumu ve acil durum tatbikatı etkinliği'],
+      ['Ground plane','Çeyrek dalga dikey anten; radyallerle yer düzlemi oluşturur'],
+      ['Hotspot','Küçük kapsama alanlı, internete bağlanan dijital ses erişim noktası'],
+      ['iGate','APRS paketlerini internete aktaran istasyon'],
+      ['LOTW','Logbook of the World — ARRL\'in dijital QSL onay sistemi'],
+      ['MMDVM','Çok modlu dijital ses modem donanımı'],
+      ['Net kontrolü','Acil durum veya çevrimde trafiği yöneten istasyon'],
+      ['Ofset','Röle gönderim frekansının çıkıştan farkı'],
+      ['PMR446','Lisanssız el telsizi bandı (446 MHz)'],
+      ['QSL','Görüşmenin yazılı onayı / kartpostal'],
+      ['QSO','İki istasyon arasındaki görüşme'],
+      ['Radyal','Ground plane antende karşı ağırlık teli'],
+      ['Röle','Sinyali alıp farklı frekansta yeniden yayan istasyon'],
+      ['RST','Okunabilirlik / sinyal / ton raporu (ör. 59)'],
+      ['Simplex','Alış ve gönderimin aynı frekansta olması'],
+      ['SWR','Duran dalga oranı — anten uyumunun ölçüsü'],
+      ['Talkgroup','DMR\'de sanal konuşma grubu (ör. TG 286)'],
+      ['TDMA','Zaman bölmeli çoklu erişim; DMR\'de 2 konuşma/kanal'],
+      ['WIRES-X','Yaesu\'nun internet bağlantı sistemi'],
+      ['Yagi','Yönlü, çok elemanlı anten'],
+      ['73','Saygılar / en iyi dilekler']
+    ];
+
+    function render(q) {
+      var f = (q || '').toLowerCase();
+      var list = f ? TERMS.filter(function (t) { return t[0].toLowerCase().indexOf(f) !== -1 || t[1].toLowerCase().indexOf(f) !== -1; }) : TERMS;
+      box.innerHTML = list.length
+        ? list.map(function (t) { return '<div class="gl-item"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('')
+        : '<div class="gl-empty">Terim bulunamadı.</div>';
+    }
+    if (input) input.addEventListener('input', function () { render(input.value); });
+    render('');
+  })();
+
+
+  // YouTube gömme: kimlik veya tam link kabul eder
+  (function () {
+    var input = document.getElementById('yt-id');
+    var btn = document.getElementById('yt-add');
+    var list = document.getElementById('yt-list');
+    if (!input || !btn || !list) return;
+
+    function parseId(raw) {
+      var v = (raw || '').trim();
+      if (!v) return null;
+      if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      var m = v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function add(raw) {
+      var id = parseId(raw);
+      if (!id) { input.focus(); input.style.borderColor = '#dc2626'; return; }
+      input.style.borderColor = '';
+      var card = document.createElement('div');
+      card.className = 'video-card yt-embed';
+      card.innerHTML =
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '" ' +
+        'title="YouTube video" loading="lazy" allowfullscreen ' +
+        'allow="accelerometer; encrypted-media; picture-in-picture"></iframe>';
+      list.appendChild(card);
+      input.value = '';
+    }
+
+    btn.addEventListener('click', function () { add(input.value); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); add(input.value); }
+    });
+  })();
+
+  document.querySelectorAll('form.js-form').forEach(function (form) {
+    var msg = form.querySelector('.form-msg');
+
+    function setInvalid(input, invalid) {
+      var field = input.closest('.field');
+      if (field) field.classList.toggle('invalid', invalid);
+    }
+
+    // Çağrı işareti: TA2IW, TB2THM, YM2KBD gibi ön ek + rakam + harf(ler)
+    function validCallsign(v) {
+      return /^[A-Z0-9]{1,3}[0-9][A-Z]{1,4}$/i.test((v || '').replace(/\s/g, ''));
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+
+      form.querySelectorAll('input[required], textarea[required], input[type=checkbox][required]').forEach(function (input) {
+        var bad = false, v = input.value.trim();
+
+        if (input.type === 'checkbox') {
+          bad = !input.checked;
+        } else if (input.type === 'email') {
+          bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        } else if (input.name === 'callsign') {
+          bad = !validCallsign(v);
+        } else if (input.name === 'name') {
+          bad = v.length < 3 || v.indexOf(' ') === -1;
+        } else {
+          bad = v === '';
+        }
+
+        if (input.type === 'checkbox') {
+          // Hata metni: onay kutusunu içeren formdaki gizli .err
+          var consentErr = form.querySelector('.consent-err');
+          if (consentErr) consentErr.classList.toggle('show', bad);
+        } else {
+          setInvalid(input, bad);
+        }
+        if (bad) ok = false;
+      });
+
+      if (!ok) return;
+
+      // DEMO gönderim: gerçek gönderim için Formspree vb. bir servise bağlanmalı.
+      var btn = form.querySelector('button[type=submit]');
+      form.querySelectorAll('input, textarea, select').forEach(function (el) { el.disabled = true; });
+      if (btn) { btn.disabled = true; btn.textContent = 'Gönderiliyor...'; }
+
+      var successText = form.id === 'register-form'
+        ? 'Kaydınız alındı, hoş geldiniz! Çağrı işaretinizle topluluk listesine eklendiniz. 73!'
+        : 'Teşekkürler! Mesajınız alındı, en kısa sürede dönüş yapacağız. 73!';
+
+      setTimeout(function () {
+        if (msg) { msg.textContent = successText; msg.classList.add('show'); }
+        form.querySelectorAll('input, textarea, select').forEach(function (el) { el.disabled = false; });
+        if (btn) { btn.disabled = false; btn.textContent = form.id === 'register-form' ? 'Kayıt Ol' : 'Mesajı Gönder'; }
+        form.reset();
+      }, 700);
+    });
+  });
+
+  // ---- Codeplug (CSV) üretici ----
+  (function () {
+    var btn = document.getElementById('cp-build');
+    if (!btn) return;
+    var out = document.getElementById('cp-out');
+    var count = document.getElementById('cp-count');
+
+    function row(name, rx, tx, tone, mode) {
+      return [name, rx.toFixed(4), tx.toFixed(4), tone || '', mode || 'FM'].join(',');
+    }
+
+    btn.addEventListener('click', function () {
+      var call = (document.getElementById('cp-call').value || 'TA2IW').toUpperCase().trim();
+      var tone = (document.getElementById('cp-tone').value || '88.5').trim();
+      var lines = ['Kanal Adi,RX (MHz),TX (MHz),CTCSS,Mod'];
+
+      // 2m / 70cm simplex çağrı kanalları
+      lines.push(row('SIMPLEX 2M', 145.500, 145.500, '', 'FM'));
+      lines.push(row('SIMPLEX 70CM', 433.500, 433.500, '', 'FM'));
+      lines.push(row('APRS 144.800', 144.800, 144.800, '', 'FM'));
+
+      // Dijital simplex
+      lines.push(row('DMR SIMPLEX 1', 433.4500, 433.4500, '', 'DMR'));
+      lines.push(row('DMR SIMPLEX 2', 433.4375, 433.4375, '', 'DMR'));
+
+      // Kullanıcı röleleri
+      var rows = document.querySelectorAll('#cp-relays .cp-row');
+      rows.forEach(function (r, i) {
+        var name = (r.querySelector('.cp-name').value || 'ROLE ' + (i + 1)).trim();
+        var tx = parseFloat(r.querySelector('.cp-freq').value);
+        if (isNaN(tx)) return;
+        var off = parseFloat(r.querySelector('.cp-off').value) || 0;
+        lines.push(row(name, tx, tx + off, tone, 'FM'));
+      });
+
+      var csv = lines.join('\r\n');
+      out.value = csv;
+      count.textContent = (lines.length - 1) + ' kanal hazır';
+
+      var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = call + '-codeplug.csv';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+    });
+  })();
+
+
+  // ---- Programlama sekmeleri ----
+  (function () {
+    var tabs = document.querySelectorAll('.prog-tab');
+    if (!tabs.length) return;
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        document.getElementById('prog-analog').hidden = t.dataset.tab !== 'analog';
+        document.getElementById('prog-dijital').hidden = t.dataset.tab !== 'dijital';
+      });
+    });
+  })();
+
+  // ---- Site istatistikleri ----
+  (function () {
+    var s = document.querySelectorAll('main section[id]').length;
+    var el = document.getElementById('stat-sections');
+    if (el) el.textContent = s;
+  })();
+</script>
+</body>
+</html>
