@@ -1902,14 +1902,31 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     b.addEventListener('click', function (e) {
       e.preventDefault();
-      // Önce ani sıçrama: smooth + overflow-x:hidden bazı tarayıcılarda kaydırmıyor
-      var root = document.scrollingElement || document.documentElement;
-      root.scrollTop = 0;
-      window.scrollTo(0, 0);
-      document.body.scrollTop = 0;
-      b.classList.remove('show');
-      var h = document.querySelector('h1');
-      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      e.stopPropagation();
+      var open = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!m.classList.contains('open')) return;
+      if (m.contains(e.target) || b.contains(e.target)) return;
+      m.classList.remove('open');
+      b.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && m.classList.contains('open')) {
+        m.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        b.focus();
+      }
     });
 
   })();

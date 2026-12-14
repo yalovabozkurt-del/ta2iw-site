@@ -1,0 +1,10 @@
+{
+  "name": "ta2iw-site",
+  "version": "1.0.0",
+  "description": "TA2IW Amatör Telsizcilik Rehberi - statik site",
+  "private": true,
+  "scripts": {
+    "backup:videos": "python scripts/backup_videos.py",
+    "backup:videos:force": "python scripts/backup_videos.py --force"
+  }
+}
