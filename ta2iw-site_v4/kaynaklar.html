@@ -1557,39 +1557,28 @@
 
       <h3 class="sub-title" style="margin-top:34px">Kendi videonuzu ekleyin</h3>
 
-      <p class="note" style="margin-bottom:14px">
+      <div class="video-upload-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:16px">
 
-        <b>Bağlantı ile:</b> Bir YouTube video kimliği (ör. <span class="mono">dQw4w9WgXcQ</span>) veya tam link yazın; sayfa videoyu kart olarak gösterir. Gömme izni kapalı videolar oynatılmaz.
+        <div class="video-upload-panel">
+          <p class="note"><b>Bağlantı ile:</b> YouTube video kimliği (ör. <span class="mono">dQw4w9WgXcQ</span>) veya tam link yazın; sayfa videoyu kart olarak gösterir.</p>
+          <div class="embed-tool">
+            <input id="yt-id" type="text" placeholder="YouTube video kimliği veya linki" aria-label="YouTube video kimliği">
+            <button class="btn btn-primary" type="button" id="yt-add">Videoyu Ekle</button>
+          </div>
+          <div id="yt-list" class="video-grid" style="margin-top:16px"></div>
+        </div>
 
-      </p>
-
-      <div class="embed-tool">
-
-        <input id="yt-id" type="text" placeholder="YouTube video kimliği veya linki" aria-label="YouTube video kimliği">
-
-        <button class="btn btn-primary" type="button" id="yt-add">Videoyu Ekle</button>
-
-      </div>
-
-      <div id="yt-list" class="video-grid" style="margin-top:20px"></div>
-
-      <p class="note" style="margin:26px 0 14px">
-
-        <b>Bilgisayardan:</b> Cihazınızdan bir video dosyası (mp4, webm, mov, m4v — en fazla 50 MB) seçin. Dosya siteye yüklenir ve aşağıdaki listede herkese görünür; siteyi açan herkes aynı videoları oynatabilir.
-
-      </p>
-
-      <div class="embed-tool">
-
-        <input id="vid-file" type="file" accept="video/*" aria-label="Bilgisayardan video dosyası seç">
-
-        <button class="btn btn-primary" type="button" id="vid-add">Dosyayı Ekle</button>
+        <div class="video-upload-panel">
+          <p class="note"><b>Bilgisayardan:</b> Video dosyası (mp4, webm, mov, m4v — en fazla 50 MB) seçin. Supabase'e yüklenir, herkes oynatabilir.</p>
+          <div class="embed-tool">
+            <input id="vid-file" type="file" accept="video/*" aria-label="Bilgisayardan video dosyası seç">
+            <button class="btn btn-primary" type="button" id="vid-add">Dosyayı Ekle</button>
+          </div>
+          <div id="vid-list" class="video-grid" style="margin-top:16px"></div>
+          <p id="vid-status" class="note vid-status" hidden></p>
+        </div>
 
       </div>
-
-      <div id="vid-list" class="video-grid" style="margin-top:20px"></div>
-
-      <p id="vid-status" class="note vid-status" hidden></p>
 
     </div>
 
