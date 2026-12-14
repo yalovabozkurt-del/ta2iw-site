@@ -306,6 +306,18 @@
   .prog-ust h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
   .prog-ust .surum{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
   .prog-card p{font-size:14px;color:var(--muted);margin:0;line-height:1.5}
+.prg-ekle{margin-top:26px;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px}
+.prg-ekle-baslik{font-size:18px;margin:0 0 8px}
+.prg-ekle-not{font-size:13.5px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.prg-ekle-alanlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prg-alan{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600}
+.prg-alan input{font:inherit;font-size:13.5px;font-weight:400;color:var(--ink);background:var(--bg,transparent);border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-width:0}
+.prg-alan input[type=file]{padding:7px 9px;border-style:dashed;cursor:pointer}
+.prg-alan-genis{grid-column:1 / -1}
+.prg-ekle-alt{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.prg-bar{flex:1;min-width:160px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prg-bar i{display:block;height:100%;width:0;background:currentColor;transition:width .2s}
+@media (max-width:640px){.prg-ekle-alanlar{grid-template-columns:1fr}}
   .prog-card ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
   .prog-card ul li{position:relative;padding-left:22px;font-size:13.5px;color:var(--ink);line-height:1.45}
   .prog-card ul li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800}
@@ -1822,6 +1834,36 @@
       <div class="prog-grid" id="prg-canli">
 
         <div class="prog-bos">Yüklenen program yok.</div>
+
+      </div>
+
+      <div class="prg-ekle" id="prg-ekle">
+
+        <h3 class="prg-ekle-baslik">➕ Bilgisayardan ekle</h3>
+
+        <p class="prg-ekle-not">Bilgisayarınızdaki bir dosyayı (zip, exe, rar, apk, pdf, docx — en fazla 50 MB) seçin. Dosya Supabase Storage'a yüklenir, kaydı <span class="mono">programlar</span> tablosuna yazılır ve aşağıdaki listede herkese görünür.</p>
+
+        <div class="prg-ekle-alanlar">
+
+          <label class="prg-alan"><span>Dosya</span><input id="prg-file" type="file" aria-label="Bilgisayardan yüklenecek dosyayı seç"></label>
+
+          <label class="prg-alan"><span>Program adı</span><input id="prg-ad" type="text" placeholder="Boş bırakılırsa dosya adı kullanılır" aria-label="Program adı"></label>
+
+          <label class="prg-alan"><span>Sürüm</span><input id="prg-surum" type="text" placeholder="ör. V4.0" aria-label="Sürüm"></label>
+
+          <label class="prg-alan prg-alan-genis"><span>Açıklama</span><input id="prg-aciklama" type="text" placeholder="Kısa açıklama (isteğe bağlı)" aria-label="Açıklama"></label>
+
+        </div>
+
+        <div class="prg-ekle-alt">
+
+          <button class="btn btn-primary" type="button" id="prg-add">Yükle ve yayınla</button>
+
+          <div class="prg-bar" id="prg-bar" hidden><i id="prg-bar-i"></i></div>
+
+        </div>
+
+        <p id="prg-status" class="note vid-status" hidden></p>
 
       </div>
 
@@ -5505,6 +5547,181 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       });
     })
     .catch(function () {});
+})();
+</script>
+<script>
+/* ==== Bilgisayardan program ekle (Supabase Storage + programlar tablosu) ==== */
+(function () {
+  var SB_URL = 'https://yqhvlmdkeosojsnxwcur.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHZsbWRrZW9zb2pzbnh3Y3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDk5NzUsImV4cCI6MjExMjMyNTk3NX0.8ePn30VBg8M-DDP9XAFBKl-ur1kOc1gGY8DDEir_jaE';
+  var TABLE = 'programlar', BUCKET = 'programlar', PREFIX = '';
+  var MAX_MB = 50, MAX_B = MAX_MB * 1024 * 1024;
+
+  var kok = document.getElementById('prg-canli');
+  var dosya = document.getElementById('prg-file');
+  var adEl = document.getElementById('prg-ad');
+  var surumEl = document.getElementById('prg-surum');
+  var aciklamaEl = document.getElementById('prg-aciklama');
+  var addBtn = document.getElementById('prg-add');
+  var bar = document.getElementById('prg-bar');
+  var barI = document.getElementById('prg-bar-i');
+  var statusEl = document.getElementById('prg-status');
+  if (!kok || !dosya || !addBtn) return;
+
+  function hdr(extra) {
+    var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function boyut(b) {
+    b = Number(b) || 0;
+    if (b > 1048576) return (b / 1048576).toFixed(1) + ' MB';
+    if (b > 1024) return (b / 1024).toFixed(0) + ' KB';
+    return b + ' B';
+  }
+  function status(text, kind) {
+    if (!statusEl) return;
+    statusEl.textContent = text || '';
+    statusEl.className = 'note vid-status' + (kind ? ' is-' + kind : '');
+    statusEl.hidden = !text;
+  }
+  function safeName(name) {
+    var base = String(name || 'dosya').toLowerCase()
+      .replace(/[çğıöşü]/g, function (c) {
+        return { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u' }[c];
+      })
+      .replace(/[^a-z0-9._-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return (base || 'dosya').slice(-90);
+  }
+
+  function kartiYaz(rec) {
+    var kart = document.createElement('article');
+    kart.className = 'prog-card';
+    kart.innerHTML =
+      '<div class="prog-ust"><span class="prog-ico">📦</span><div>' +
+        '<h3>' + esc(rec.ad || rec.dosya_adi) + '</h3>' +
+        '<span class="surum">' + esc(rec.surum || '') + (rec.boyut ? (rec.surum ? ' · ' : '') + boyut(rec.boyut) : '') + '</span>' +
+      '</div></div>' +
+      (rec.aciklama ? '<p>' + esc(rec.aciklama) + '</p>' : '') +
+      '<a class="prog-indir" href="#" data-indir="' + esc(rec.dosya_yolu || rec.dosya_adi) + '">⬇ İndir (' + esc(rec.dosya_adi) + ')</a>' +
+      '<p class="prog-canli">İndirme bağlantısı 5 dakika geçerlidir.</p>';
+    kart.querySelector('[data-indir]').addEventListener('click', function (e) {
+      e.preventDefault();
+      var a = this, eski = a.textContent, yol = a.getAttribute('data-indir');
+      a.textContent = 'Bağlantı hazırlanıyor…';
+      fetch(SB_URL + '/storage/v1/object/sign/' + BUCKET + '/' + encPath(yol), {
+        method: 'POST',
+        headers: hdr({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ expiresIn: 300 })
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.signedURL) { a.textContent = 'Dosya bulunamadı'; setTimeout(function () { a.textContent = eski; }, 2500); return; }
+          a.textContent = eski;
+          window.location.href = SB_URL + '/storage/v1' + d.signedURL;
+        })
+        .catch(function () { a.textContent = 'Bağlantı kurulamadı'; setTimeout(function () { a.textContent = eski; }, 2500); });
+    });
+    var bos = kok.querySelector('.prog-bos');
+    if (bos) bos.remove();
+    kok.insertBefore(kart, kok.firstElementChild);
+  }
+
+  function yukle(file, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var yol = PREFIX + Date.now() + '-' + safeName(file.name);
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', SB_URL + '/storage/v1/object/' + BUCKET + '/' + encPath(yol));
+      xhr.setRequestHeader('apikey', SB_KEY);
+      xhr.setRequestHeader('Authorization', 'Bearer ' + SB_KEY);
+      xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+      xhr.setRequestHeader('x-upsert', 'false');
+      if (xhr.upload && onProgress) {
+        xhr.upload.onprogress = function (e) {
+          if (e.lengthComputable) onProgress(Math.round(e.loaded / e.total * 100));
+        };
+      }
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) resolve(yol);
+        else reject(new Error('upload:' + xhr.status));
+      };
+      xhr.onerror = function () { reject(new Error('upload-net')); };
+      xhr.send(file);
+    });
+  }
+
+  function ekle() {
+    var file = dosya.files && dosya.files[0];
+    if (!file) { status('Önce bilgisayarınızdan bir dosya seçin.', 'err'); return; }
+    if (file.size > MAX_B) {
+      status('Dosya çok büyük (' + boyut(file.size) + '). En fazla ' + MAX_MB + ' MB yükleyebilirsiniz.', 'err');
+      return;
+    }
+
+    var etiket = addBtn.textContent;
+    addBtn.disabled = true;
+    dosya.disabled = true;
+    if (bar) bar.hidden = false;
+    if (barI) barI.style.width = '0%';
+
+    yukle(file, function (pct) {
+      addBtn.textContent = 'Yükleniyor… %' + pct;
+      if (barI) barI.style.width = pct + '%';
+      status('Dosya yükleniyor… %' + pct, '');
+    }).then(function (yol) {
+      addBtn.textContent = 'Kaydediliyor…';
+      if (barI) barI.style.width = '100%';
+      return fetch(SB_URL + '/rest/v1/' + TABLE, {
+        method: 'POST',
+        headers: hdr({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+        body: JSON.stringify({
+          ad: (adEl && adEl.value.trim()) || file.name,
+          surum: (surumEl && surumEl.value.trim()) || null,
+          aciklama: (aciklamaEl && aciklamaEl.value.trim()) || null,
+          dosya_adi: file.name,
+          dosya_yolu: yol,
+          boyut: file.size,
+          tur: file.type || 'application/octet-stream',
+          gizli: false
+        })
+      });
+    }).then(function (r) {
+      if (!r.ok) throw new Error('db:' + r.status);
+      return r.json();
+    }).then(function (rows) {
+      kartiYaz((rows && rows[0]) || { ad: file.name, dosya_adi: file.name, dosya_yolu: '', boyut: file.size });
+      status('Program eklendi — artık siteyi açan herkes indirebilir.', 'ok');
+      if (adEl) adEl.value = '';
+      if (surumEl) surumEl.value = '';
+      if (aciklamaEl) aciklamaEl.value = '';
+      dosya.value = '';
+    }).catch(function (err) {
+      var m = String(err && err.message || '');
+      if (/413|too large|exceeded/i.test(m)) status('Dosya sunucu sınırını aşıyor (en fazla ' + MAX_MB + ' MB).', 'err');
+      else if (/db:401|db:403/.test(m)) status('Kayıt izni reddedildi — programlar tablosunun RLS politikasını kontrol edin.', 'err');
+      else if (/upload:401|upload:403/.test(m)) status('Yükleme izni reddedildi — Storage politikasını kontrol edin.', 'err');
+      else status('Yükleme tamamlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.', 'err');
+    }).then(function () {
+      addBtn.disabled = false;
+      addBtn.textContent = etiket;
+      dosya.disabled = false;
+      if (bar) setTimeout(function () { bar.hidden = true; if (barI) barI.style.width = '0%'; }, 1200);
+    });
+  }
+
+  addBtn.addEventListener('click', ekle);
+  dosya.addEventListener('change', function () {
+    if (dosya.files && dosya.files[0] && adEl && !adEl.value.trim()) {
+      adEl.value = dosya.files[0].name.replace(/\.[^.]+$/, '');
+    }
+    status('', '');
+  });
 })();
 </script>
 
