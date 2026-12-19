@@ -1758,14 +1758,26 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     b.addEventListener('click', function (e) {
       e.preventDefault();
-      // Önce ani sıçrama: smooth + overflow-x:hidden bazı tarayıcılarda kaydırmıyor
-      var root = document.scrollingElement || document.documentElement;
-      root.scrollTop = 0;
-      window.scrollTo(0, 0);
-      document.body.scrollTop = 0;
-      b.classList.remove('show');
-      var h = document.querySelector('h1');
-      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      // Menüyü aç/kapa
+      var isOpen = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      // Menü açıldığında sayfa başına kaydır
+      if (isOpen) {
+        var root = document.scrollingElement || document.documentElement;
+        root.scrollTop = 0;
+        window.scrollTo(0, 0);
+        document.body.scrollTop = 0;
+        var h = document.querySelector('h1');
+        if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      }
+    });
+
+    // Menüdeki bir linke tıklandığında menüyü kapat
+    m.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        m.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+      }
     });
 
   })();
