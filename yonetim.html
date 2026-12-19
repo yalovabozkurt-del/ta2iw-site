@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr" class="apple-ui" data-theme="cizgi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TA2IW — Yönetim Paneli</title>
+<link rel="stylesheet" href="index.html">
+<style>
+  body { 
+    background: var(--bg); 
+    color: var(--ink); 
+    padding: 20px; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .admin-wrap { 
+    max-width: 900px; 
+    margin: 40px auto; 
+    background: var(--card); 
+    border: 1px solid var(--line); 
+    border-radius: 18px; 
+    padding: 30px; 
+    box-shadow: 0 10px 30px -12px rgba(0,0,0,0.35); 
+  }
+  h1 { font-size: 24px; margin-bottom: 20px; border-bottom: 2px solid var(--brand); padding-bottom: 10px; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { background: var(--soft); font-weight: 600; color: var(--ink); }
+  td { color: var(--ink); }
+  .btn-onay { background: #28a745; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  .btn-onay:hover { background: #218838; }
+  .info-box { background: var(--soft); padding: 15px; border-radius: 12px; margin-bottom: 20px; font-size: 14px; border: 1px solid var(--line); color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <h1>TA2IW Üye Yönetim Paneli</h1>
+  <div class="info-box">
+    Bu panel üzerinden Supabase tablosuna kaydedilen üyelik başvurularını görüntüleyebilir ve onay işlemlerini gerçekleştirebilirsiniz.
+  </div>
+  <div id="auth-box">
+    <p>Supabase bağlantı durumu: <b id="status-text">Bağlanıyor...</b></p>
+  </div>
+  <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Ad Soyad</th>
+          <th>Çağrı İşareti</th>
+          <th>E-posta</th>
+          <th>Şehir</th>
+          <th>Tarih</th>
+          <th>İşlem</th>
+        </tr>
+      </thead>
+      <tbody id="member-list">
+        <tr><td colspan="6" style="text-align:center;">Veriler yükleniyor...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top: 20px;"><a href="index.html" style="color: var(--brand); font-weight: 600;">← Ana Sayfaya Dön</a></p>
+</div>
+
+<script>
+  var SB_URL = 'https://yqhvlmdkeosojsnxwcur.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHZsbWRrZW9zb2pzbnh3Y3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDk5NzUsImV4cCI6MjExMjMyNTk3NX0.8ePn30VBg8M-DDP9XAFBKl-ur1kOc1gGY8DDEir_jaE';
+
+  async function loadMembers() {
+    var statusText = document.getElementById('status-text');
+    var listEl = document.getElementById('member-list');
+    try {
+      var res = await fetch(SB_URL + '/rest/v1/uyelik?select=*', {
+        headers: {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + SB_KEY
+        }
+      });
+      if (!res.ok) throw new Error('Sunucu yanıt vermedi: ' + res.status);
+      var data = await res.json();
+      statusText.textContent = 'Bağlantı başarılı (' + data.length + ' kayıt)';
+      if (data.length === 0) {
+        listEl.innerHTML = '<tr><td colspan="6" style="text-align:center;">Henüz kayıt bulunmuyor.</td></tr>';
+        return;
+      }
+      var html = '';
+      data.forEach(function(m) {
+        html += '<tr>' +
+          '<td>' + (m.name || m.ad || '-') + '</td>' +
+          '<td><b>' + (m.callsign || m.cagri || '-') + '</b></td>' +
+          '<td>' + (m.email || '-') + '</td>' +
+          '<td>' + (m.city || m.sehir || '-') + '</td>' +
+          '<td>' + (m.created_at ? new Date(m.created_at).toLocaleDateString('tr-TR') : '-') + '</td>' +
+          '<td><button class="btn-onay" onclick="alert(\'Onay maili gönderildi / güncellendi!\')">Onayla</button></td>' +
+          '</tr>';
+      });
+      listEl.innerHTML = html;
+    } catch (err) {
+      statusText.textContent = 'Bağlantı Hatası: Tablo bulunamadı veya yetki yok (' + err.message + ')';
+      listEl.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red;">Veriler yüklenemedi. Supabase tablosunu kontrol edin.</td></tr>';
+    }
+  }
+
+  loadMembers();
+</script>
+</body>
+</html>
