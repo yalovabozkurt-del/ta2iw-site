@@ -2994,6 +2994,12 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
           'Aşağıdaki düğmeyle onay isteğini <strong>' + ONAY_MAIL + '</strong> adresine e-posta olarak gönderebilirsin. ' +
           'Onaylandığında üyeliğin aktif olur.';
         if (mail) { mail.href = adminHref; mail.hidden = false; }
+        // Yöneticiye e-posta hiç ulaşamadıysa: panele gitmeden onay isteği
+        var regMailDurum = document.getElementById('reg-mail-durum');
+        if (regMailDurum) {
+          regMailDurum.hidden = false;
+          regMailDurum.textContent = 'Onay isteği ' + ONAY_MAIL + ' adresine gönderiliyor…';
+        }
         var cp = document.getElementById('reg-copy');
         var cpNote = document.getElementById('reg-copy-note');
         var cpText = 'Konu: TA2IW üyelik onayı: ' + call + '\n\n' + adminBody;
