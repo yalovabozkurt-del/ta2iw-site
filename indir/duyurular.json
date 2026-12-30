@@ -1,0 +1,25 @@
+{
+  "duyurular": [
+    {
+      "etiket": "Röle",
+      "baslik": "Röle bilgileri",
+      "metin": "Güncel röle frekansları ve ton bilgileri için <a href=\"roleler.html\">Röleler &amp; DMR</a> sayfasına bakın. Frekanslar değişebilir.",
+      "tarih_metni": "Güncel",
+      "gizli": false
+    },
+    {
+      "etiket": "Firmware",
+      "baslik": "Firmware güncellemeleri",
+      "metin": "Cihazınıza güncelleme yapmadan önce üreticinin resmi duyurusunu ve sürüm notlarını okuyun.",
+      "tarih_metni": "Hatırlatma",
+      "gizli": false
+    },
+    {
+      "etiket": "Etkinlik",
+      "baslik": "Çevrim ve saha günleri",
+      "metin": "Yerel çevrim ve saha günü duyuruları burada yayınlanır.",
+      "tarih_metni": "Duyuru",
+      "gizli": false
+    }
+  ]
+}

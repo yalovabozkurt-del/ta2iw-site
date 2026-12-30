@@ -1,0 +1,40 @@
+{
+  "programlar": [
+    {
+      "ad": "QSO One",
+      "surum": "Windows kurulum dosyası · qso1.net",
+      "aciklama": "Çok ağlı dijital ses istemcisi. AllStarLink, EchoLink, DMR (BrandMeister, TGIF, FreeDMR), System Fusion, M17 ve P25 ağlarına tek uygulamadan bağlanır.",
+      "dosya_adi": "QSO-One-Installer.exe",
+      "dosya_yolu": "indir/QSO-One-Installer.exe",
+      "boyut": 815136,
+      "gizli": false
+    },
+    {
+      "ad": "DUDE-Star",
+      "surum": "Windows 64-bit · açık kaynak",
+      "aciklama": "D-STAR, DMR, Fusion (YSF), NXDN ve P25 reflektörlerine bilgisayardan bağlanan açık kaynak istemci.",
+      "dosya_adi": "dudestar_x64.exe",
+      "dosya_yolu": "indir/dudestar_x64.exe",
+      "boyut": 28047872,
+      "gizli": false
+    },
+    {
+      "ad": "Digi Voice",
+      "surum": "Windows kurulum dosyası",
+      "aciklama": "Dijital ses modları için hafif bir istemci. QSO One ile aynı kurulum sihirbazını kullanır.",
+      "dosya_adi": "Digi-Voice-Installer.exe",
+      "dosya_yolu": "indir/Digi-Voice-Installer.exe",
+      "boyut": 815136,
+      "gizli": false
+    },
+    {
+      "ad": "Anytone CPS (AT-D878UV)",
+      "surum": "Üretici yazılımı · AT-D878UV-V4.0",
+      "aciklama": "Anytone AT-D878UV / D878UV II telsizlerin kanal ve kişi listesi kodlaması.",
+      "dosya_adi": "AT-D878UV-V4.0.zip",
+      "dosya_yolu": "indir/AT-D878UV-V4.0.zip",
+      "boyut": 25193020,
+      "gizli": false
+    }
+  ]
+}

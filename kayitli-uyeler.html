@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Üye Listesi — TA2IW Amatör Telsiz Rehberi</title>
+<title>Kayıtlı Üyeler — TA2IW Amatör Telsiz Rehberi</title>
 
 <meta name="description" content="Kayıt formu, QSL kart üretici ve iletişim bilgileri.">
 
@@ -1236,6 +1236,8 @@
 
     <a href="baslangic.html#sss">S.S.S.</a>
 
+    <a href="uyeler.html">Üyeler</a>
+
     <a href="iletisim.html#kayit">Kayıt Ol</a>
 
     <a href="iletisim.html#iletisim">İletişim</a>
@@ -1256,7 +1258,7 @@
 
     <div class="section-head">
 
-      <h2>Üye Listesi</h2>
+      <h2>Üye listesi</h2>
 
       <p class="muted">Yalnızca yönetici onayından geçmiş üyeler burada görünür.</p>
 
@@ -1451,31 +1453,14 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     b.addEventListener('click', function (e) {
       e.preventDefault();
-      e.stopPropagation();
-      var open = m.classList.toggle('open');
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = '';
-      }
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!m.classList.contains('open')) return;
-      if (m.contains(e.target) || b.contains(e.target)) return;
-      m.classList.remove('open');
-      b.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && m.classList.contains('open')) {
-        m.classList.remove('open');
-        b.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-        b.focus();
-      }
+      // Önce ani sıçrama: smooth + overflow-x:hidden bazı tarayıcılarda kaydırmıyor
+      var root = document.scrollingElement || document.documentElement;
+      root.scrollTop = 0;
+      window.scrollTo(0, 0);
+      document.body.scrollTop = 0;
+      b.classList.remove('show');
+      var h = document.querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     });
 
   })();
