@@ -1373,6 +1373,7 @@
           <a class="btn btn-ghost" id="reg-mail" href="#" hidden>Onay mesajını e-postayla gönder</a>
           <button class="btn btn-ghost" id="reg-copy" type="button" hidden>📋 Onay mesajını kopyala</button>
           <p class="rs-note" id="reg-copy-note" hidden></p>
+          <p class="rs-note" id="reg-mail-durum" hidden></p>
           <button class="btn btn-ghost" id="reg-clear" type="button" hidden>Bu tarayıcıdaki kayıtları temizle</button>
         </div>
         
@@ -3055,7 +3056,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
           return;
         }
         // Yöneticiye otomatik onay e-postası (Supabase Edge Function → Resend).
-        // Mail gönderilemese bile kayıt akışı bozulmaz; hata sessizce yutulur.
+        // Mail gönderilemese bile kayıt akışı bozulmaz; sonuç notta görünür.
         try {
           fetch(sbUrl.replace(/\/$/, '') + '/functions/v1/onay-bildirimi', {
             method: 'POST',
@@ -3069,7 +3070,23 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
                 created_at: new Date().toISOString()
               }
             })
-          }).catch(function () {});
+          }).then(function (r) {
+            var m = document.getElementById('reg-mail-durum');
+            if (!m) return;
+            m.hidden = false;
+            if (r.ok) {
+              m.textContent = 'Onay e-postası ' + ONAY_MAIL + ' adresine gönderildi.';
+            } else {
+              return r.text().then(function (t) {
+                var det = '';
+                try { det = (JSON.parse(t) || {}).hata || (JSON.parse(t) || {}).message || ''; } catch (e) { det = String(t || '').slice(0, 120); }
+                m.textContent = 'Onay e-postası gönderilemedi (' + r.status + (det ? ' — ' + det : '') + ').';
+              });
+            }
+          }).catch(function () {
+            var m = document.getElementById('reg-mail-durum');
+            if (m) { m.hidden = false; m.textContent = 'Onay e-postası gönderilemedi (sunucuya ulaşılamadı).'; }
+          });
         } catch (e) {}
         finish(false, 'supabase');
       }).catch(function (err) {
